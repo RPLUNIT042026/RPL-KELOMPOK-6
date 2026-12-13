@@ -78,7 +78,7 @@ Pada proyek **Smart Parking Digital Twin**, Activity Diagram menjelaskan proses 
 
 *Visual representation of the vehicle entry simulation process.*
 
-<img src="./03-Diagram-Activity (1).png" width="100%" alt="Activity Diagram Simulasi Kendaraan Masuk Smart Parking Digital Twin"/>
+<img src="./03-Diagram-Activity.png" width="100%" alt="Activity Diagram Simulasi Kendaraan Masuk Smart Parking Digital Twin"/>
 
 **FIGURE 01 — ACTIVITY DIAGRAM SIMULASI KENDARAAN MASUK**
 
