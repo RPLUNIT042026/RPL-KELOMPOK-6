@@ -87,7 +87,7 @@ Use Case Diagram menggambarkan interaksi antara aktor eksternal dengan fungsiona
 
 <div align="center">
 
-<img src="./02-diagram use case.png" width="100%" alt="Use Case UML Smart Parking Digital Twin"/>
+<img src="./02-Diagram-Use-Case.png" width="100%" alt="Use Case UML Smart Parking Digital Twin"/>
 
 <sub><b>FIGURE 01 — USE CASE DIAGRAM</b></sub>
 
