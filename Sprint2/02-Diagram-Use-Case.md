@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=800&lines=SMART+PARKING+DIGITAL+TWIN;DIAGRAM+USE+CASE;SPRINT+02+-+KELOMPOK+08" width="100%"/>
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=800&lines=SMART+PARKING+DIGITAL+TWIN;DIAGRAM+USE+CASE;KELOMPOK+08+-+RPL" width="100%"/>
 
 <img src="https://img.shields.io/badge/PROJECT-SMART%20PARKING-2563EB?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/SPRINT-02-0891B2?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/DIAGRAM-USE CASE-7C3AED?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/PLATFORM-WEBSITE-0891B2?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/DIAGRAM-USE%20CASE-7C3AED?style=for-the-badge"/>
 
 **SISTEM MONITORING DAN SIMULASI AREA PARKIR BERBASIS DIGITAL TWIN**
 
@@ -15,9 +15,9 @@
 ## ◈ 01 — USE CASE DIAGRAM
 
 **UNDERSTANDING SYSTEM INTERACTIONS**  
-*Menggambarkan hubungan aktor dengan fungsi utama sistem Smart Parking Digital Twin.*
+*Menggambarkan interaksi aktor, hak akses, dan alur pembaruan data pada sistem Smart Parking Digital Twin.*
 
-Use Case Diagram menggambarkan interaksi antara aktor eksternal dengan fungsionalitas di dalam batas sistem **Smart Parking Digital Twin**[cite: 12]. Pada diagram ini, proses simulasi kendaraan masuk dan keluar mencakup pembaruan status slot (`include`), yang selanjutnya menyertakan penyimpanan status ke `LocalStorage` (`include`)[cite: 12].
+Use Case Diagram ini memetakan peran **Admin / Pengelola Parkir**, **Petugas Parkir**, dan **Pengguna Area Parkir** terhadap fitur pemantauan serta simulasi pada **Smart Parking Digital Twin**[cite: 12]. Alur **Memesan Slot Parkir** terhubung dengan **Memperbarui Status Slot** hingga **Menyimpan Status ke LocalStorage**, sedangkan simulasi kendaraan masuk dan keluar manual hanya ditujukan bagi Admin dan Petugas agar batas hak akses pengguna tetap terjaga[cite: 12].
 
 <details>
 <summary><b>◈ Informasi Diagram</b></summary>
@@ -27,18 +27,17 @@ Use Case Diagram menggambarkan interaksi antara aktor eksternal dengan fungsiona
 | Nama Diagram | Use Case Diagram |
 | Nama Project | Smart Parking Digital Twin |
 | Jenis Diagram | UML Behavioral Diagram |
-| Sprint | Sprint 2 |
 | Platform | Website |
 | Jumlah Aktor | 3 aktor (Admin / Pengelola Parkir, Petugas Parkir, Pengguna Area Parkir) |
 
-</details>
+</details>[cite: 12]
 
 ---
 
 ## ◈ 02 — SYSTEM ACTORS
 
 **THE PEOPLE BEHIND THE SYSTEM**  
-*Tiga peran utama yang berinteraksi dengan sistem Smart Parking Digital Twin.*
+*Tiga peran utama dengan pembagian tugas dan hak akses pada sistem Smart Parking Digital Twin.*
 
 <table>
 <tr>
@@ -48,7 +47,7 @@ Use Case Diagram menggambarkan interaksi antara aktor eksternal dengan fungsiona
 
 **ADMIN / PENGELOLA PARKIR**
 
-<img src="https://img.shields.io/badge/ROLE-SYSTEM%20MANAGEMENT-2563EB?style=flat-square"/>
+<img src="https://img.shields.io/badge/ROLE-FULL%20ACCESS-2563EB?style=flat-square"/>
 
 </td>
 <td width="33%" align="center">
@@ -57,7 +56,7 @@ Use Case Diagram menggambarkan interaksi antara aktor eksternal dengan fungsiona
 
 **PETUGAS PARKIR**
 
-<img src="https://img.shields.io/badge/ROLE-PARKING%20OPERATION-0891B2?style=flat-square"/>
+<img src="https://img.shields.io/badge/ROLE-OPERATION%20ACCESS-0891B2?style=flat-square"/>
 
 </td>
 <td width="33%" align="center">
@@ -66,24 +65,24 @@ Use Case Diagram menggambarkan interaksi antara aktor eksternal dengan fungsiona
 
 **PENGGUNA AREA PARKIR**
 
-<img src="https://img.shields.io/badge/ROLE-PARKING%20INFORMATION-7C3AED?style=flat-square"/>
+<img src="https://img.shields.io/badge/ROLE-BOOKING%20%26%20INFO-7C3AED?style=flat-square"/>
 
 </td>
 </tr>
 </table>
 
-| AKTOR | TANGGUNG JAWAB PADA DIAGRAM |
+| AKTOR | HAK AKSES & USE CASE |
 |---|---|
-| Admin / Pengelola Parkir | Melihat riwayat perubahan status, menjalankan simulasi kendaraan masuk dan keluar, melihat dashboard, melihat denah 10 slot, dan melihat status slot |
-| Petugas Parkir | Menjalankan simulasi kendaraan masuk dan keluar, melihat dashboard, melihat denah 10 slot, dan melihat status slot |
-| Pengguna Area Parkir | Melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi, dan melihat jumlah slot kosong |[cite: 12]
+| Admin / Pengelola Parkir | Melihat Dashboard, Melihat Denah 10 Slot, Melihat Status Slot, Melihat Jumlah Slot Terisi dan Kosong, Melihat Riwayat Perubahan Status, Simulasi Kendaraan Masuk, Simulasi Kendaraan Keluar, dan Mengelola Status Slot |
+| Petugas Parkir | Melihat Dashboard, Melihat Denah 10 Slot, Melihat Status Slot, Melihat Jumlah Slot Terisi dan Kosong, Simulasi Kendaraan Masuk, dan Simulasi Kendaraan Keluar |
+| Pengguna Area Parkir | Melihat Dashboard, Melihat Denah 10 Slot, Melihat Status Slot, Melihat Jumlah Slot Terisi dan Kosong, dan Memesan Slot Parkir *(tanpa simulasi kendaraan masuk/keluar manual)*[cite: 12]
 
 ---
 
 ## ◈ 03 — USE CASE UML DIAGRAM
 
 **SMART PARKING DIGITAL TWIN**  
-*Visualisasi aktor, relasi include, dan use case pada batas sistem.*
+*Visualisasi aktor, use case, dan relasi pembaruan status hingga penyimpanan ke LocalStorage.*
 
 <div align="center">
 
@@ -97,49 +96,49 @@ Use Case Diagram menggambarkan interaksi antara aktor eksternal dengan fungsiona
 
 ## ◈ 04 — FUNCTIONAL IDENTIFICATION
 
-**SYSTEM USE CASE LIST**
+**SYSTEM USE CASE & RELATION LIST**
 
-Berikut daftar use case dan relasi `include` yang terdapat pada diagram:
+Berikut daftar use case dan alur relasi yang terdapat pada diagram:
 
 | NO. | USE CASE / RELASI | FUNGSI |
 |:---:|---|---|
-| 01 | Melihat Riwayat Perubahan Status | Menampilkan catatan riwayat perubahan status parkir |
-| 02 | Simulasi Kendaraan Masuk | Menjalankan simulasi kendaraan memasuki area parkir |
-| 03 | Simulasi Kendaraan Keluar | Menjalankan simulasi kendaraan meninggalkan area parkir |
-| 04 | Melihat Dashboard | Menampilkan ringkasan informasi utama sistem parkir |
-| 05 | Melihat Denah 10 Slot | Menampilkan tata letak 10 slot parkir pada sistem |
-| 06 | Melihat Status Slot | Menampilkan kondisi atau status masing-masing slot parkir |
-| 07 | Melihat Jumlah Slot Terisi | Menampilkan total slot yang sedang terisi |
-| 08 | Melihat Jumlah Slot Kosong | Menampilkan total slot yang masih kosong |
-| 09 | Memperbarui Status Slot (`include`) | Proses yang disertakan saat simulasi kendaraan masuk maupun keluar untuk memperbarui status slot |
-| 10 | Menyimpan Status ke LocalStorage (`include`) | Proses yang disertakan setelah memperbarui status slot untuk menyimpan data ke `LocalStorage` |[cite: 12]
+| 01 | Melihat Dashboard | Menampilkan ringkasan kondisi dan statistik area parkir |
+| 02 | Melihat Denah 10 Slot | Menampilkan tata letak 10 slot parkir pada sistem |
+| 03 | Melihat Status Slot | Menampilkan status masing-masing slot parkir |
+| 04 | Melihat Jumlah Slot Terisi dan Kosong | Menampilkan jumlah slot yang terisi serta slot yang kosong |
+| 05 | Melihat Riwayat Perubahan Status | Menampilkan catatan riwayat perubahan status parkir (Admin) |
+| 06 | Simulasi Kendaraan Masuk | Menjalankan simulasi kendaraan masuk area parkir (Admin & Petugas) |
+| 07 | Simulasi Kendaraan Keluar | Menjalankan simulasi kendaraan keluar area parkir (Admin & Petugas) |
+| 08 | Mengelola Status Slot | Mengatur atau mengubah status slot parkir (Admin) |
+| 09 | Memesan Slot Parkir | Melakukan pemesanan slot parkir oleh pengguna area parkir |
+| 10 | Memperbarui Status Slot -> Menyimpan Status ke LocalStorage | Relasi alur yang memperbarui status slot dan menyimpan perubahan status ke `LocalStorage`[cite: 12]
 
 ---
 
-## ◈ 05 — ACTOR INTERACTION
+## ◈ 05 — ACTOR INTERACTION & ACCESS DIFFERENCES
 
 **HOW ACTORS INTERACT WITH THE SYSTEM**
 
 <details>
 <summary><b>01 — ADMIN / PENGELOLA PARKIR</b></summary>
 
-Berinteraksi dengan fungsi melihat riwayat perubahan status, simulasi kendaraan masuk, simulasi kendaraan keluar, melihat dashboard, melihat denah 10 slot, dan melihat status slot[cite: 12].
+Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi dan kosong, melihat riwayat perubahan status, simulasi kendaraan masuk, simulasi kendaraan keluar, dan mengelola status slot.
 
 </details>
 
 <details>
 <summary><b>02 — PETUGAS PARKIR</b></summary>
 
-Berinteraksi dengan fungsi simulasi kendaraan masuk, simulasi kendaraan keluar, melihat dashboard, melihat denah 10 slot, dan melihat status slot[cite: 12].
+Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi dan kosong, simulasi kendaraan masuk, dan simulasi kendaraan keluar.
 
 </details>
 
 <details>
 <summary><b>03 — PENGGUNA AREA PARKIR</b></summary>
 
-Berinteraksi dengan fungsi melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi, dan melihat jumlah slot kosong[cite: 12].
+Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi dan kosong, serta memesan slot parkir. Pengguna tidak terhubung dengan simulasi kendaraan masuk dan keluar manual agar hak aksesnya jelas berbeda dari Admin dan Petugas.
 
-</details>
+</details>[cite: 12]
 
 ---
 
@@ -147,10 +146,10 @@ Berinteraksi dengan fungsi melihat dashboard, melihat denah 10 slot, melihat sta
 
 | OBJECTIVE | DESCRIPTION |
 |:---:|---|
-| **01** | Mengidentifikasi aktor yang berinteraksi dengan sistem Smart Parking Digital Twin |
-| **02** | Menggambarkan fungsi utama pemantauan slot, denah 10 slot, dan simulasi kendaraan |
-| **03** | Menunjukkan alur relasi `include` dari simulasi kendaraan masuk/keluar ke pembaruan status dan penyimpanan ke `LocalStorage` |
-| **04** | Menjadi acuan analisis kebutuhan fungsional pada Sprint 2 |[cite: 12]
+| **01** | Menetapkan hak akses Admin, Petugas, dan Pengguna Area Parkir secara jelas |
+| **02** | Menyediakan use case **Memesan Slot Parkir** bagi Pengguna Area Parkir |
+| **03** | Menggambarkan keterkaitan **Memesan Slot Parkir** dengan **Memperbarui Status Slot** hingga penyimpanan ke `LocalStorage` |
+| **04** | Memisahkan akses simulasi kendaraan masuk/keluar manual agar khusus dimiliki Admin dan Petugas[cite: 12]
 
 ---
 
@@ -158,9 +157,7 @@ Berinteraksi dengan fungsi melihat dashboard, melihat denah 10 slot, melihat sta
 
 **DEFINING THE SYSTEM INTERACTION**
 
-Use Case Diagram Smart Parking Digital Twin memperjelas pembagian akses tiap aktor terhadap pemantauan dashboard, denah 10 slot, status serta jumlah slot, riwayat perubahan status, dan simulasi kendaraan masuk/keluar[cite: 12]. Relasi `include` juga menegaskan bahwa simulasi kendaraan masuk dan keluar menyertakan pembaruan status slot serta penyimpanan ke `LocalStorage`[cite: 12].
-
-Diagram ini menjadi landasan fungsional sebelum melangkah ke perancangan dan pengembangan sistem berikutnya.
+Use Case Diagram Smart Parking Digital Twin memperjelas pembagian hak akses antaraktor, khususnya dengan menyertakan **Memesan Slot Parkir** bagi pengguna yang terhubung ke **Memperbarui Status Slot** dan penyimpanan ke `LocalStorage`[cite: 12]. Pemisahan dari simulasi kendaraan masuk dan keluar manual menegaskan perbedaan peran operasional Admin, Petugas, dan Pengguna pada sistem[cite: 12].
 
 ---
 
@@ -170,6 +167,6 @@ Diagram ini menjadi landasan fungsional sebelum melangkah ke perancangan dan pen
 
 **KELOMPOK 08 · REKAYASA PERANGKAT LUNAK**
 
-<sub>SYSTEM ANALYSIS & DESIGN — SPRINT 02</sub>
+<sub>SYSTEM ANALYSIS & DESIGN — USE CASE DIAGRAM</sub>
 
 </div>
