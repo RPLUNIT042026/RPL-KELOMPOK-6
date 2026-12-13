@@ -33,7 +33,7 @@
     },
     pengguna: {
       badge: "PENGGUNA AREA PARKIR",
-      desc: "Akses informasi & pemesanan: melihat dashboard, peta ketersediaan 10 slot, dan memesan slot kosong.",
+      desc: "Akses pengguna: melihat ketersediaan slot, memesan kendaraan masuk, melihat animasi pada menu Simulasi, dan mengeluarkan kendaraan miliknya sendiri.",
       canSimulate: false,
       canMaintenance: false,
       canHistory: false
@@ -68,6 +68,7 @@
         status: preset ? "occupied" : "available", // available | occupied | inactive
         vehicleType: preset ? preset.vehicleType : null,
         plate: preset ? preset.plate : null,
+        bookedBy: null,
         entryTime: preset ? now - preset.offsetMin * 60000 : null,
         updatedAt: preset ? now - preset.offsetMin * 60000 : now
       };
@@ -204,6 +205,15 @@
     } catch {
       return null;
     }
+  }
+
+  function getCurrentUsername() {
+    const session = getLoginSession();
+    return session?.username || state.actor;
+  }
+
+  function isUserOwnedSlot(slot) {
+    return state.actor !== "pengguna" || slot.bookedBy === getCurrentUsername();
   }
 
   function showLoginError(message) {
@@ -485,13 +495,19 @@
   function parkVehicle(slotId, vehicleType = "Sedan", plateInput = "", actionLabel = "MASUK") {
     const slot = state.slots.find((s) => s.id === slotId);
     if (!slot) return false;
+    if (state.actor === "pengguna" && state.activeView !== "simulation") {
+      showToast("Pengguna hanya dapat memesan slot melalui menu Simulasi.", "warn");
+      return false;
+    }
     if (movementInProgress) { showToast("Tunggu sampai pergerakan kendaraan selesai.", "warn"); return false; }
     if (slot.status !== "available") { playSfx("alert"); showToast(`Slot ${slot.id} tidak tersedia untuk ditempati.`, "error"); return false; }
     const plate = (plateInput || "").trim().toUpperCase() || generatePlate();
     movementInProgress = true;
+    if (state.actor === "pengguna") switchView("simulation");
     triggerGateAnimation("in");
     animateLiveVehicle("in", slotId, vehicleType, plate, () => {
       slot.status = "occupied"; slot.vehicleType = vehicleType; slot.plate = plate;
+      slot.bookedBy = actionLabel === "PESAN" || state.actor === "pengguna" ? getCurrentUsername() : null;
       slot.entryTime = Date.now(); slot.updatedAt = Date.now();
       state.lastUpdatedSlotId = slot.id;
       if (state.recommendedSlotId === slot.id) state.recommendedSlotId = null;
@@ -506,8 +522,18 @@
   function exitVehicle(slotId) {
     const slot = state.slots.find((s) => s.id === slotId);
     if (!slot) return false;
+    if (state.actor === "pengguna" && state.activeView !== "simulation") {
+      showToast("Pengguna hanya dapat keluar parkir melalui menu Simulasi.", "warn");
+      return false;
+    }
     if (movementInProgress) { showToast("Tunggu sampai pergerakan kendaraan selesai.", "warn"); return false; }
     if (slot.status !== "occupied") { playSfx("alert"); showToast(`Slot ${slot.id} sedang tidak terisi.`, "warn"); return false; }
+    if (state.actor === "pengguna" && !isUserOwnedSlot(slot)) {
+      playSfx("alert");
+      showToast("Kamu hanya bisa mengeluarkan kendaraan dari slot yang kamu pesan.", "warn");
+      return false;
+    }
+    if (state.actor === "pengguna") switchView("simulation");
     const prevPlate = slot.plate || "Kendaraan";
     const vehicleType = slot.vehicleType || "Sedan";
     const duration = formatDuration(slot.entryTime);
@@ -515,6 +541,7 @@
     triggerGateAnimation("out");
     animateLiveVehicle("out", slotId, vehicleType, prevPlate, () => {
       slot.status = "available"; slot.vehicleType = null; slot.plate = null;
+      slot.bookedBy = null;
       slot.entryTime = null; slot.updatedAt = Date.now(); state.lastExitedSlotId = slot.id;
       recordTrendPoint(); addHistory(slot.id, "KELUAR", `${prevPlate} keluar setelah ${duration}`);
       saveState(); movementInProgress = false; renderAll();
@@ -833,8 +860,15 @@
     const submitExitBtn = document.getElementById("submit-exit-btn");
 
     const availableSlots = state.slots.filter((s) => s.status === "available");
-    const occupiedSlots = state.slots.filter((s) => s.status === "occupied");
     const canSim = ACTOR_META[state.actor].canSimulate;
+    const canUserPark = state.actor === "pengguna";
+
+    // Formulir masuk/keluar manual hanya untuk admin dan petugas.
+    // Pengguna melakukan pesan/keluar melalui denah dan modal slot miliknya.
+    entrySelect.closest(".sim-card")?.classList.toggle("hidden", !canSim);
+    exitSelect.closest(".sim-card")?.classList.toggle("hidden", !canSim);
+
+    const occupiedSlots = state.slots.filter((s) => s.status === "occupied" && (canSim || isUserOwnedSlot(s)));
 
     entrySelect.innerHTML = "";
     if (availableSlots.length === 0) {
@@ -847,7 +881,11 @@
         opt.textContent = `${s.id} — ${s.zone} (Tersedia)`;
         entrySelect.appendChild(opt);
       });
-      submitEntryBtn.disabled = !canSim;
+      submitEntryBtn.disabled = !(canSim || canUserPark);
+    }
+    if (canUserPark) {
+      const entryLabel = submitEntryBtn.querySelector("span");
+      if (entryLabel) entryLabel.textContent = "Pesan Slot & Simulasikan Kendaraan Masuk";
     }
 
     exitSelect.innerHTML = "";
@@ -861,7 +899,11 @@
         opt.textContent = `${s.id} — ${s.plate} (${s.vehicleType})`;
         exitSelect.appendChild(opt);
       });
-      submitExitBtn.disabled = !canSim;
+      submitExitBtn.disabled = !(canSim || canUserPark);
+    }
+    if (canUserPark) {
+      const exitLabel = submitExitBtn.querySelector("span");
+      if (exitLabel) exitLabel.textContent = "Keluar Parkir (Kendaraan Saya)";
     }
 
     updateExitPreview();
@@ -1046,20 +1088,25 @@
     const meta = ACTOR_META[state.actor];
 
     let actionsHtml = "";
+    const userCanActHere = state.actor === "pengguna" && state.activeView === "simulation";
     if (slot.status === "available") {
       if (meta.canSimulate) {
         actionsHtml += `<button class="cyber-btn cyber-btn-green btn-block" id="modal-park-btn">Simulasikan Kendaraan Masuk ke ${slot.id}</button>`;
-      } else {
+      } else if (userCanActHere) {
         actionsHtml += `<button class="cyber-btn cyber-btn-cyan btn-block" id="modal-book-btn">Pesan Slot ${slot.id} (Pengguna)</button>`;
+      } else if (state.actor === "pengguna") {
+        actionsHtml += `<div class="mono-dim" style="text-align:center">Untuk memesan slot, buka menu Simulasi.</div>`;
       }
       if (meta.canMaintenance) {
         actionsHtml += `<button class="cyber-btn cyber-btn-ghost btn-block" id="modal-maint-btn">Set Status Tidak Aktif</button>`;
       }
     } else if (slot.status === "occupied") {
-      if (meta.canSimulate) {
-        actionsHtml += `<button class="cyber-btn cyber-btn-pink btn-block" id="modal-exit-btn">Simulasikan Kendaraan Keluar</button>`;
+      if (meta.canSimulate || (userCanActHere && isUserOwnedSlot(slot))) {
+        actionsHtml += `<button class="cyber-btn cyber-btn-pink btn-block" id="modal-exit-btn">${state.actor === "pengguna" ? "Keluar Parkir" : "Simulasikan Kendaraan Keluar"}</button>`;
+      } else if (state.actor === "pengguna" && state.activeView !== "simulation") {
+        actionsHtml += `<div class="mono-dim" style="text-align:center">Untuk keluar parkir, buka menu Simulasi.</div>`;
       } else {
-        actionsHtml += `<div class="mono-dim" style="text-align:center">Slot sedang terisi. Silakan pilih slot berwarna hijau.</div>`;
+        actionsHtml += `<div class="mono-dim" style="text-align:center">Slot ini bukan pesanan akun kamu atau sudah terisi oleh pengguna lain.</div>`;
       }
     } else {
       if (meta.canMaintenance) {
@@ -1324,13 +1371,13 @@
     document.getElementById("sim-entry-form").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!ACTOR_META[state.actor].canSimulate) {
-        showToast("Aktor Pengguna tidak memiliki izin simulasi masuk.", "warn");
+        showToast("Pengguna tidak memiliki akses simulasi masuk manual. Silakan pesan slot melalui denah parkir.", "warn");
         return;
       }
       const slotId = document.getElementById("entry-slot-select").value;
       const vehicleType = document.getElementById("entry-vehicle-type").value;
       const plateInput = document.getElementById("entry-plate-input");
-      if (parkVehicle(slotId, vehicleType, plateInput.value)) {
+      if (parkVehicle(slotId, vehicleType, plateInput.value, "MASUK")) {
         plateInput.value = "";
       }
     });
@@ -1340,7 +1387,7 @@
     document.getElementById("sim-exit-form").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!ACTOR_META[state.actor].canSimulate) {
-        showToast("Aktor Pengguna tidak memiliki izin simulasi keluar.", "warn");
+        showToast("Pengguna tidak memiliki akses simulasi keluar manual. Silakan pilih slot milikmu pada denah parkir.", "warn");
         return;
       }
       const slotId = document.getElementById("exit-slot-select").value;
