@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking Digital Twin — Kelompok 8 RPL</title>
+  <meta name="description" content="Sistem Smart Parking Digital Twin untuk Monitoring dan Simulasi Ketersediaan 10 Slot Parkir Berbasis Website — Kelompok 8 RPL" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="cyber-glow cyber-glow-1"></div>
+    <div class="cyber-glow cyber-glow-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L56 18V46L32 60L8 46V18L32 4Z" stroke="#00F5D4" stroke-width="2.5" fill="#0B1020"/>
+            <path d="M22 22L14 32L22 42M42 22L50 32L42 42M36 20L28 44" stroke="#FCEE0A" stroke-width="3" stroke-linecap="square"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-tag">K8 // DIGITAL TWIN</span>
+          <h1 class="brand-title">Smart Parking</h1>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Tutup Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-status-card">
+        <div class="status-pulse-row">
+          <span class="pulse-dot"></span>
+          <span class="mono-label">SYSTEM ONLINE</span>
+          <span id="sim-badge" class="badge-chip badge-cyan">LIVE</span>
+        </div>
+        <div class="status-mini-metrics">
+          <div>
+            <span class="mini-label">Tersedia</span>
+            <strong id="sidebar-available-count" class="text-green">0</strong>
+          </div>
+          <div>
+            <span class="mini-label">Terisi</span>
+            <strong id="sidebar-occupied-count" class="text-red">0</strong>
+          </div>
+          <div>
+            <span class="mini-label">Okupansi</span>
+            <strong id="sidebar-occupancy-pct" class="text-cyan">0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">MENU UTAMA</span>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+          </svg>
+          <span>Dashboard</span>
+          <span class="nav-indicator"></span>
+        </button>
+
+        <button class="nav-item" data-view="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/>
+            <path d="M9 3v15M15 6v15"/>
+          </svg>
+          <span>Peta Parkir</span>
+          <span class="nav-badge" id="nav-map-badge">10</span>
+        </button>
+
+        <button class="nav-item" data-view="simulation" id="nav-simulation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span>Simulasi</span>
+        </button>
+
+        <button class="nav-item" data-view="history" id="nav-history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M12 7v5l4 2"/>
+          </svg>
+          <span>Riwayat</span>
+          <span class="nav-badge" id="nav-history-badge">0</span>
+        </button>
+
+        <span class="nav-section-title">DOKUMENTASI & TIM</span>
+        <button class="nav-item" data-view="team">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Profil Kelompok 8</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          <div>
+            <span class="storage-title">LocalStorage Sync</span>
+            <span class="storage-sub" id="last-sync-time">Tersimpan otomatis</span>
+          </div>
+        </div>
+        <div class="sprint-tag">SPRINT 3 // KELOMPOK 8 RPL</div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Buka Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <div class="topbar-breadcrumb">
+              <span class="mono-dim">SMART PARKING DIGITAL TWIN</span>
+              <span class="sep">/</span>
+              <span id="current-view-label" class="text-cyan">Dashboard</span>
+            </div>
+            <h2 id="current-view-title" class="topbar-title">Ringkasan Kondisi Parkir</h2>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Sound FX Toggle -->
+          <button id="sfx-btn" class="cyber-btn cyber-btn-ghost" title="Aktifkan efek suara UI sintetis">
+            <span class="btn-dot"></span>
+            <span id="sfx-label">SFX: OFF</span>
+          </button>
+
+          <!-- Auto-Demo Toggle -->
+          <button id="auto-sim-btn" class="cyber-btn cyber-btn-ghost" title="Aktifkan simulasi otomatis berkala">
+            <span class="btn-dot" id="auto-sim-dot"></span>
+            <span id="auto-sim-label">Auto-Sim: OFF</span>
+          </button>
+
+          <!-- Actor Role Switcher -->
+          <div class="role-switcher" title="Ganti hak akses aktor sistem">
+            <label for="actor-select" class="role-label">Aktor:</label>
+            <select id="actor-select" class="cyber-select">
+              <option value="admin">Admin / Pengelola</option>
+              <option value="petugas">Petugas Parkir</option>
+              <option value="pengguna">Pengguna Area Parkir</option>
+            </select>
+          </div>
+
+          <!-- Live Clock -->
+          <div class="clock-chip" id="live-clock">--:--:--</div>
+        </div>
+      </header>
+
+      <!-- Actor Permission Banner -->
+      <div id="actor-banner" class="actor-banner">
+        <div class="actor-banner-info">
+          <span class="actor-badge" id="actor-badge">ADMIN</span>
+          <span id="actor-desc">Akses penuh: monitoring dashboard, peta digital 10 slot, simulasi masuk/keluar, status nonaktif, dan riwayat aktivitas.</span>
+        </div>
+        <div class="actor-quick-actions" id="actor-quick-actions">
+          <button class="cyber-btn cyber-btn-cyan btn-sm" id="quick-entry-btn">+ Kendaraan Masuk</button>
+          <button class="cyber-btn cyber-btn-pink btn-sm" id="quick-exit-btn">- Kendaraan Keluar</button>
+        </div>
+      </div>
+
+      <!-- Main Viewport -->
+      <main class="main-content">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="view active" aria-labelledby="current-view-title">
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-total">
+              <div class="kpi-header">
+                <span class="kpi-label">TOTAL SLOT PARKIR</span>
+                <span class="kpi-icon icon-cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-total">10</span>
+                <span class="kpi-unit">SLOT</span>
+              </div>
+              <div class="kpi-footer">Zona A (P01–P05) & Zona B (P06–P10)</div>
+            </article>
+
+            <article class="kpi-card kpi-available">
+              <div class="kpi-header">
+                <span class="kpi-label">SLOT TERSEDIA (KOSONG)</span>
+                <span class="kpi-icon icon-green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value text-green" id="kpi-available">0</span>
+                <span class="kpi-unit">KOSONG</span>
+              </div>
+              <div class="kpi-progress">
+                <div class="kpi-progress-bar bar-green" id="bar-available" style="width: 0%"></div>
+              </div>
+            </article>
+
+            <article class="kpi-card kpi-occupied">
+              <div class="kpi-header">
+                <span class="kpi-label">SLOT TERISI</span>
+                <span class="kpi-icon icon-red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value text-red" id="kpi-occupied">0</span>
+                <span class="kpi-unit">TERISI</span>
+              </div>
+              <div class="kpi-progress">
+                <div class="kpi-progress-bar bar-red" id="bar-occupied" style="width: 0%"></div>
+              </div>
+            </article>
+
+            <article class="kpi-card kpi-inactive">
+              <div class="kpi-header">
+                <span class="kpi-label">TIDAK AKTIF / OKUPANSI</span>
+                <span class="kpi-icon icon-yellow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value text-yellow" id="kpi-occupancy">0%</span>
+                <span class="kpi-unit" id="kpi-inactive-label">0 NONAKTIF</span>
+              </div>
+              <div class="kpi-progress">
+                <div class="kpi-progress-bar bar-yellow" id="bar-occupancy" style="width: 0%"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Dashboard Main Grid -->
+          <div class="dashboard-grid">
+            <!-- Digital Twin Preview Card -->
+            <div class="panel panel-twin-preview">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker">REAL-TIME DIGITAL TWIN</span>
+                  <h3 class="panel-title">Denah Digital 10 Slot Parkir</h3>
+                </div>
+                <div class="legend-inline">
+                  <span class="legend-item"><i class="dot dot-green"></i>Tersedia</span>
+                  <span class="legend-item"><i class="dot dot-red"></i>Terisi</span>
+                  <span class="legend-item"><i class="dot dot-gray"></i>Tidak Aktif</span>
+                </div>
+              </div>
+
+              <div class="mini-twin-lot" id="dashboard-lot-grid">
+                <!-- Populated dynamically by JS -->
+              </div>
+
+              <div class="panel-footer-bar">
+                <span class="hint-text">Klik slot mana saja untuk melihat detail sensor digital twin atau mengubah status.</span>
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-goto="map">Buka Peta Interaktif →</button>
+              </div>
+            </div>
+
+            <!-- Right Column: Occupancy Gauge + Zone Breakdown + Recent Activity -->
+            <div class="dashboard-side-col">
+              <!-- Radial Occupancy Card -->
+              <div class="panel panel-gauge">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">TELEMETRY</span>
+                    <h3 class="panel-title">Kapasitas Area</h3>
+                  </div>
+                  <span id="capacity-status-badge" class="badge-chip badge-green">TERSEDIA</span>
+                </div>
+                <div class="gauge-wrapper">
+                  <svg class="radial-gauge" viewBox="0 0 160 160">
+                    <defs>
+                      <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#00F5D4"/>
+                        <stop offset="100%" stop-color="#FF2E88"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="gauge-track" cx="80" cy="80" r="64"/>
+                    <circle id="gauge-arc" class="gauge-fill" cx="80" cy="80" r="64" stroke="url(#gaugeGrad)"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <strong id="gauge-pct">0%</strong>
+                    <span>TERISI</span>
+                  </div>
+                </div>
+                <p id="capacity-message" class="gauge-caption">Area parkir siap menerima kendaraan.</p>
+
+                <!-- Zone A / B Mini Breakdown -->
+                <div class="zone-bars">
+                  <div class="zone-bar-row">
+                    <div class="zone-bar-meta">
+                      <span>Zona A (P01–P05)</span>
+                      <strong id="dash-zone-a-txt">0/5</strong>
+                    </div>
+                    <div class="zone-bar-track"><div id="dash-zone-a-fill" class="zone-bar-fill fill-cyan" style="width:0%"></div></div>
+                  </div>
+                  <div class="zone-bar-row">
+                    <div class="zone-bar-meta">
+                      <span>Zona B (P06–P10)</span>
+                      <strong id="dash-zone-b-txt">0/5</strong>
+                    </div>
+                    <div class="zone-bar-track"><div id="dash-zone-b-fill" class="zone-bar-fill fill-pink" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Occupancy Trend Sparkline -->
+              <div class="panel panel-chart">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">LIVE ANALYTICS</span>
+                    <h3 class="panel-title">Tren Okupansi Real-Time</h3>
+                  </div>
+                  <span class="badge-chip badge-cyan" id="trend-latest-pct">40%</span>
+                </div>
+                <div class="trend-chart-box" id="occupancy-trend-chart">
+                  <!-- Rendered dynamically via SVG -->
+                </div>
+              </div>
+
+              <!-- Recent Activity Feed -->
+              <div class="panel panel-feed">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">ACTIVITY STREAM</span>
+                    <h3 class="panel-title">Aktivitas Terbaru</h3>
+                  </div>
+                  <button class="text-link" data-goto="history">Lihat Semua</button>
+                </div>
+                <ul class="activity-list" id="dashboard-activity-list">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PETA PARKIR ==================== -->
+        <section id="view-map" class="view" aria-label="Peta Digital Parkir">
+          <div class="panel">
+            <div class="panel-header map-toolbar">
+              <div>
+                <span class="panel-kicker">INTERACTIVE 2D DIGITAL TWIN</span>
+                <h3 class="panel-title">Peta Area Parkir (Slot P01 – P10)</h3>
+              </div>
+
+              <div class="map-controls-row">
+                <input type="search" id="map-search-input" class="cyber-input input-sm" placeholder="Cari slot (P01) atau plat..." />
+                <button id="recommend-slot-btn" class="cyber-btn cyber-btn-cyan btn-sm" title="Sorot slot kosong terdekat dari gerbang masuk">
+                  ★ Rekomendasi Slot
+                </button>
+                <div class="filter-pills" role="group" aria-label="Filter status slot">
+                  <button class="filter-pill active" data-filter="all">Semua (10)</button>
+                  <button class="filter-pill" data-filter="available">Tersedia</button>
+                  <button class="filter-pill" data-filter="occupied">Terisi</button>
+                  <button class="filter-pill" data-filter="inactive">Tidak Aktif</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Parking Lot Arena -->
+            <div class="digital-twin-arena">
+              <!-- Gates & Road Header -->
+              <div class="arena-road-bar">
+                <div class="gate-box gate-in" id="gate-in-box">
+                  <span class="gate-led"></span>
+                  <div>
+                    <small>ENTRY GATE</small>
+                    <strong>GERBANG MASUK</strong>
+                  </div>
+                  <div class="gate-barrier" aria-hidden="true"><span class="barrier-arm"></span></div>
+                </div>
+                <div class="road-lane-label">
+                  <span>◄ JALUR LALU LINTAS UTAMA DIGITAL TWIN ►</span>
+                </div>
+                <div class="gate-box gate-out" id="gate-out-box">
+                  <div class="gate-barrier" aria-hidden="true"><span class="barrier-arm barrier-arm-pink"></span></div>
+                  <div>
+                    <small>EXIT GATE</small>
+                    <strong>GERBANG KELUAR</strong>
+                  </div>
+                  <span class="gate-led gate-led-pink"></span>
+                </div>
+              </div>
+
+              <!-- Zone A: P01 - P05 -->
+              <div class="zone-block">
+                <div class="zone-label">
+                  <span>ZONA A // FRONT BAY</span>
+                  <span id="zone-a-summary" class="mono-dim">0/5 Terisi</span>
+                </div>
+                <div class="twin-slots-row" id="zone-a-slots"></div>
+              </div>
+
+              <!-- Center Driving Lane -->
+              <div class="driving-corridor" aria-hidden="true">
+                <div class="corridor-dashes"></div>
+                <span class="corridor-tag">DRIVEWAY // SMART SENSOR CORRIDOR</span>
+                <div class="corridor-dashes"></div>
+              </div>
+
+              <!-- Zone B: P06 - P10 -->
+              <div class="zone-block">
+                <div class="zone-label">
+                  <span>ZONA B // REAR BAY</span>
+                  <span id="zone-b-summary" class="mono-dim">0/5 Terisi</span>
+                </div>
+                <div class="twin-slots-row" id="zone-b-slots"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: SIMULASI ==================== -->
+        <section id="view-simulation" class="view" aria-label="Simulasi Parkir">
+          <div class="sim-layout">
+            <!-- Simulasi Kendaraan Masuk -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-green">SIMULASI // ENTRY</span>
+                  <h3 class="panel-title">Kendaraan Masuk</h3>
+                </div>
+                <span class="badge-chip badge-green">MASUK</span>
+              </div>
+
+              <form id="sim-entry-form" class="sim-form">
+                <div class="form-group">
+                  <label for="entry-slot-select">Pilih Slot Tersedia</label>
+                  <select id="entry-slot-select" class="cyber-input"></select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="entry-vehicle-type">Jenis Kendaraan</label>
+                    <select id="entry-vehicle-type" class="cyber-input">
+                      <option value="Sedan">Sedan</option>
+                      <option value="SUV">SUV / MPV</option>
+                      <option value="EV">Mobil Listrik (EV)</option>
+                      <option value="Compact">City Car</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="entry-plate-input">ID / Label Simulasi</label>
+                    <input type="text" id="entry-plate-input" class="cyber-input" placeholder="cth: BL 1234 K8" maxlength="14" />
+                  </div>
+                </div>
+
+                <button type="submit" id="submit-entry-btn" class="cyber-btn cyber-btn-green btn-block">
+                  <span>Simulasikan Kendaraan Masuk</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Simulasi Kendaraan Keluar -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-red">SIMULASI // EXIT</span>
+                  <h3 class="panel-title">Kendaraan Keluar</h3>
+                </div>
+                <span class="badge-chip badge-red">KELUAR</span>
+              </div>
+
+              <form id="sim-exit-form" class="sim-form">
+                <div class="form-group">
+                  <label for="exit-slot-select">Pilih Slot Terisi</label>
+                  <select id="exit-slot-select" class="cyber-input"></select>
+                </div>
+
+                <div id="exit-preview-box" class="exit-preview-box">
+                  <span class="mono-dim">Pilih slot yang sedang terisi untuk melihat detail kendaraan simulasi.</span>
+                </div>
+
+                <button type="submit" id="submit-exit-btn" class="cyber-btn cyber-btn-pink btn-block">
+                  <span>Simulasikan Kendaraan Keluar</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Sequence Diagram Check & Booking Simulator (Pengguna Flow) -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-cyan">SEQUENCE FLOW // RESERVASI</span>
+                  <h3 class="panel-title">Cek & Pesan Slot (Pengguna)</h3>
+                </div>
+                <span class="badge-chip badge-cyan">SEQUENCE</span>
+              </div>
+
+              <p class="sim-desc">Mengikuti alur Sequence Diagram: aplikasi memeriksa ketersediaan slot terlebih dahulu sebelum memproses pemesanan atau menampilkan notifikasi parkir penuh.</p>
+
+              <div class="sequence-steps" id="sequence-steps">
+                <div class="seq-step" data-seq="1"><span>01</span> Cek Ketersediaan Sistem</div>
+                <div class="seq-step" data-seq="2"><span>02</span> Pilih Slot Tersedia</div>
+                <div class="seq-step" data-seq="3"><span>03</span> Konfirmasi Pemesanan</div>
+              </div>
+
+              <button id="run-sequence-check-btn" class="cyber-btn cyber-btn-cyan btn-block">
+                Jalankan Pengecekan Ketersediaan
+              </button>
+              <div id="sequence-result-box" class="sequence-result-box hidden"></div>
+            </div>
+
+            <!-- Skenario Cepat & Manajemen Status Nonaktif -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-yellow">SCENARIO PRESETS</span>
+                  <h3 class="panel-title">Preset Kondisi & Maintenance</h3>
+                </div>
+                <span class="badge-chip badge-yellow">PRESET</span>
+              </div>
+
+              <p class="sim-desc">Uji tampilan dan respons dashboard dengan skenario cepat atau atur slot menjadi <strong>Tidak Aktif</strong>.</p>
+
+              <div class="preset-grid">
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="default">Default (4 Terisi)</button>
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="busy">Jam Sibuk (8 Terisi)</button>
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="full">Parkir Penuh (10/10)</button>
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="empty">Kosongkan Semua</button>
+              </div>
+
+              <div class="maintenance-toggle-section">
+                <label class="form-label-sm">Toggle Status Tidak Aktif (Admin)</label>
+                <div class="maintenance-chips" id="maintenance-chips">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: RIWAYAT ==================== -->
+        <section id="view-history" class="view" aria-label="Riwayat Aktivitas Parkir">
+          <div class="panel">
+            <div class="panel-header history-toolbar">
+              <div>
+                <span class="panel-kicker">AUDIT & LOG</span>
+                <h3 class="panel-title">Riwayat Perubahan Status Parkir</h3>
+              </div>
+              <div class="history-actions">
+                <input type="search" id="history-search" class="cyber-input input-sm" placeholder="Cari slot, aktor, atau plat..." />
+                <button id="export-history-btn" class="cyber-btn cyber-btn-outline btn-sm">Export JSON</button>
+                <button id="clear-history-btn" class="cyber-btn cyber-btn-pink btn-sm">Hapus Riwayat</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="cyber-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Slot</th>
+                    <th>Aktivitas</th>
+                    <th>Detail</th>
+                    <th>Aktor</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: PROFIL KELOMPOK 8 ==================== -->
+        <section id="view-team" class="view" aria-label="Profil Kelompok 8">
+          <div class="team-hero panel">
+            <div class="team-hero-content">
+              <span class="badge-chip badge-cyan">SYSTEM ONLINE // TEAM PROFILE</span>
+              <h2 class="team-hero-title">KELOMPOK 8 — CYBERPUNK LAB</h2>
+              <p class="team-hero-quote">"Think beyond limits. Build beyond expectations."</p>
+              <p class="team-hero-sub">Proyek <strong>Smart Parking Digital Twin</strong> — Mata Kuliah Rekayasa Perangkat Lunak (RPL) Kelas 04 • Sprint 3 Implementasi Antarmuka & Simulasi Web.</p>
+            </div>
+          </div>
+
+          <div class="operators-grid">
+            <article class="operator-card op-cyan">
+              <div class="op-ring">
+                <span>OP-01</span>
+              </div>
+              <span class="op-role">KETUA KELOMPOK</span>
+              <h4>Akbar Pratenta</h4>
+              <p class="op-nim">NIM: 240504110</p>
+              <span class="op-handle">@akbarIT-prog</span>
+            </article>
+
+            <article class="operator-card op-pink">
+              <div class="op-ring">
+                <span>OP-02</span>
+              </div>
+              <span class="op-role">OPERATOR 02</span>
+              <h4>Cut Haura Nabrisa</h4>
+              <p class="op-nim">NIM: 250504113</p>
+              <span class="op-handle">@Cuthauranabrisa</span>
+            </article>
+
+            <article class="operator-card op-yellow">
+              <div class="op-ring">
+                <span>OP-03</span>
+              </div>
+              <span class="op-role">OPERATOR 03</span>
+              <h4>Nisrina Syifa Mazaya Salha</h4>
+              <p class="op-nim">NIM: 250504139</p>
+              <span class="op-handle">@nisrinasyifa30</span>
+            </article>
+          </div>
+
+          <div class="panel tech-loadout-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-kicker">SYSTEM LOADOUT</span>
+                <h3 class="panel-title">Arsitektur & Teknologi Sprint 3</h3>
+              </div>
+            </div>
+            <div class="tech-badges-grid">
+              <div class="tech-box">
+                <strong>HTML5</strong>
+                <span>Struktur semantik dashboard, denah digital 10 slot, & modul simulasi</span>
+              </div>
+              <div class="tech-box">
+                <strong>CSS3 Cyberpunk UI</strong>
+                <span>Glassmorphism, neon glow, responsif desktop/tablet/mobile</span>
+              </div>
+              <div class="tech-box">
+                <strong>JavaScript ES6</strong>
+                <span>State Digital Twin real-time, Sequence check, & animasi slot</span>
+              </div>
+              <div class="tech-box">
+                <strong>LocalStorage</strong>
+                <span>Persistensi status 10 slot & riwayat perubahan di browser</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SLOT INSPECTOR MODAL ==================== -->
+  <div id="slot-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-slot-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="panel-kicker" id="modal-slot-zone">ZONA A</span>
+          <h3 id="modal-slot-title" class="modal-title">Slot P01</h3>
+        </div>
+        <button id="close-modal-btn" class="icon-btn" aria-label="Tutup Modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
