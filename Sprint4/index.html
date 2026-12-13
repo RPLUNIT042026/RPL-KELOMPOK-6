@@ -324,3 +324,505 @@
             <!-- Right Column: Occupancy Gauge + Zone Breakdown + Recent Activity -->
             <div class="dashboard-side-col">
               <!-- Radial Occupancy Card -->
+              <div class="panel panel-gauge">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">TELEMETRY</span>
+                    <h3 class="panel-title">Kapasitas Area</h3>
+                  </div>
+                  <span id="capacity-status-badge" class="badge-chip badge-green">TERSEDIA</span>
+                </div>
+                <div class="gauge-wrapper">
+                  <svg class="radial-gauge" viewBox="0 0 160 160">
+                    <defs>
+                      <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#00F5D4"/>
+                        <stop offset="100%" stop-color="#FF2E88"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="gauge-track" cx="80" cy="80" r="64"/>
+                    <circle id="gauge-arc" class="gauge-fill" cx="80" cy="80" r="64" stroke="url(#gaugeGrad)"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <strong id="gauge-pct">0%</strong>
+                    <span>TERISI</span>
+                  </div>
+                </div>
+                <p id="capacity-message" class="gauge-caption">Area parkir siap menerima kendaraan.</p>
+
+                <!-- Zone A / B Mini Breakdown -->
+                <div class="zone-bars">
+                  <div class="zone-bar-row">
+                    <div class="zone-bar-meta">
+                      <span>Zona A (P01–P05)</span>
+                      <strong id="dash-zone-a-txt">0/5</strong>
+                    </div>
+                    <div class="zone-bar-track"><div id="dash-zone-a-fill" class="zone-bar-fill fill-cyan" style="width:0%"></div></div>
+                  </div>
+                  <div class="zone-bar-row">
+                    <div class="zone-bar-meta">
+                      <span>Zona B (P06–P10)</span>
+                      <strong id="dash-zone-b-txt">0/5</strong>
+                    </div>
+                    <div class="zone-bar-track"><div id="dash-zone-b-fill" class="zone-bar-fill fill-pink" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Occupancy Trend Sparkline -->
+              <div class="panel panel-chart">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">LIVE ANALYTICS</span>
+                    <h3 class="panel-title">Tren Okupansi Real-Time</h3>
+                  </div>
+                  <span class="badge-chip badge-cyan" id="trend-latest-pct">40%</span>
+                </div>
+                <div class="trend-chart-box" id="occupancy-trend-chart">
+                  <!-- Rendered dynamically via SVG -->
+                </div>
+              </div>
+
+              <!-- Recent Activity Feed -->
+              <div class="panel panel-feed">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">ACTIVITY STREAM</span>
+                    <h3 class="panel-title">Aktivitas Terbaru</h3>
+                  </div>
+                  <button class="text-link" data-goto="history">Lihat Semua</button>
+                </div>
+                <ul class="activity-list" id="dashboard-activity-list">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PETA PARKIR ==================== -->
+        <section id="view-map" class="view" aria-label="Peta Digital Parkir">
+          <div class="panel">
+            <div class="panel-header map-toolbar">
+              <div>
+                <span class="panel-kicker">INTERACTIVE 2D DIGITAL TWIN</span>
+                <h3 class="panel-title">Peta Area Parkir (Slot P01 – P10)</h3>
+              </div>
+
+              <div class="map-controls-row">
+                <input type="search" id="map-search-input" class="cyber-input input-sm" placeholder="Cari slot (P01) atau plat..." />
+                <button id="recommend-slot-btn" class="cyber-btn cyber-btn-cyan btn-sm" title="Sorot slot kosong terdekat dari gerbang masuk">
+                  ★ Rekomendasi Slot
+                </button>
+                <div class="filter-pills" role="group" aria-label="Filter status slot">
+                  <button class="filter-pill active" data-filter="all">Semua (10)</button>
+                  <button class="filter-pill" data-filter="available">Tersedia</button>
+                  <button class="filter-pill" data-filter="occupied">Terisi</button>
+                  <button class="filter-pill" data-filter="inactive">Tidak Aktif</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Parking Lot Arena -->
+            <div class="digital-twin-arena">
+              <!-- Gates & Road Header -->
+              <div class="arena-road-bar">
+                <div class="gate-box gate-in" id="gate-in-box">
+                  <span class="gate-led"></span>
+                  <div>
+                    <small>ENTRY GATE</small>
+                    <strong>GERBANG MASUK</strong>
+                  </div>
+                  <div class="gate-barrier" aria-hidden="true"><span class="barrier-arm"></span></div>
+                </div>
+                <div class="road-lane-label">
+                  <span>◄ JALUR LALU LINTAS UTAMA DIGITAL TWIN ►</span>
+                </div>
+                <div class="gate-box gate-out" id="gate-out-box">
+                  <div class="gate-barrier" aria-hidden="true"><span class="barrier-arm barrier-arm-pink"></span></div>
+                  <div>
+                    <small>EXIT GATE</small>
+                    <strong>GERBANG KELUAR</strong>
+                  </div>
+                  <span class="gate-led gate-led-pink"></span>
+                </div>
+              </div>
+
+              <!-- Zone A: P01 - P05 -->
+              <div class="zone-block">
+                <div class="zone-label">
+                  <span>ZONA A // FRONT BAY</span>
+                  <span id="zone-a-summary" class="mono-dim">0/5 Terisi</span>
+                </div>
+                <div class="twin-slots-row" id="zone-a-slots"></div>
+              </div>
+
+              <!-- Center Driving Lane -->
+              <div class="driving-corridor" aria-hidden="true">
+                <div class="corridor-dashes"></div>
+                <span class="corridor-tag">DRIVEWAY // SMART SENSOR CORRIDOR</span>
+                <div class="corridor-dashes"></div>
+              </div>
+
+              <!-- Zone B: P06 - P10 -->
+              <div class="zone-block">
+                <div class="zone-label">
+                  <span>ZONA B // REAR BAY</span>
+                  <span id="zone-b-summary" class="mono-dim">0/5 Terisi</span>
+                </div>
+                <div class="twin-slots-row" id="zone-b-slots"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: SIMULASI ==================== -->
+        <section id="view-simulation" class="view" aria-label="Simulasi Parkir">
+          <!-- LIVE DIGITAL TWIN MOVEMENT VISUALIZATION -->
+          <div class="panel live-movement-panel">
+            <div class="panel-header live-movement-header">
+              <div>
+                <span class="panel-kicker">LIVE DIGITAL TWIN // VEHICLE TRACKING</span>
+                <h3 class="panel-title">Visualisasi Pergerakan Kendaraan</h3>
+                <p class="live-movement-subtitle">Pantau perjalanan kendaraan dari gerbang menuju slot parkir dan sebaliknya.</p>
+              </div>
+              <span class="badge-chip badge-cyan" id="movement-state-badge">STANDBY</span>
+            </div>
+            <div class="live-movement-layout">
+              <div class="movement-map-wrap">
+                <div class="movement-map-topline">
+                  <span><i class="live-indicator"></i> AREA PARKIR DIGITAL</span>
+                  <span class="movement-map-caption">ZONA A • JALUR UTAMA • ZONA B</span>
+                </div>
+                <svg id="movement-map-svg" class="movement-map-svg" viewBox="0 0 1000 420" role="img" aria-label="Denah parkir dengan sepuluh slot dan jalur pergerakan kendaraan">
+                  <defs>
+                    <pattern id="movement-grid-pattern" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#25405a" stroke-width="1" opacity=".28"/></pattern>
+                    <linearGradient id="movement-road-gradient" x1="0" x2="1"><stop offset="0" stop-color="#13253b"/><stop offset=".5" stop-color="#1b3049"/><stop offset="1" stop-color="#13253b"/></linearGradient>
+                    <filter id="movement-car-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <rect x="0" y="0" width="1000" height="420" rx="18" fill="#0b1424"/>
+                  <rect x="0" y="0" width="1000" height="420" rx="18" fill="url(#movement-grid-pattern)"/>
+                  <rect x="18" y="176" width="964" height="68" rx="14" fill="url(#movement-road-gradient)" stroke="#34516d" stroke-width="1.5"/>
+                  <path d="M35 210 H965" stroke="#8aa3bb" stroke-width="2" stroke-dasharray="18 16" opacity=".55"/>
+                  <text x="500" y="201" fill="#8ea9c3" font-size="11" text-anchor="middle" letter-spacing="3">MAIN VEHICLE LANE</text>
+                  <text x="500" y="232" fill="#5e7d9d" font-size="9" text-anchor="middle" letter-spacing="2">SMART PARKING DIGITAL CORRIDOR</text>
+                  <g transform="translate(18 182)"><rect width="82" height="56" rx="9" fill="#102c2c" stroke="#00d9b2" stroke-width="1.5"/><circle cx="13" cy="13" r="4" fill="#00e6b8"/><text x="41" y="25" fill="#9af8e5" font-size="10" text-anchor="middle" font-weight="700">ENTRY</text><text x="41" y="40" fill="#5bcbb8" font-size="8" text-anchor="middle">MASUK</text></g>
+                  <g transform="translate(900 182)"><rect width="82" height="56" rx="9" fill="#30182a" stroke="#ff4d91" stroke-width="1.5"/><circle cx="69" cy="13" r="4" fill="#ff4d91"/><text x="41" y="25" fill="#ffc0d8" font-size="10" text-anchor="middle" font-weight="700">EXIT</text><text x="41" y="40" fill="#e88aaa" font-size="8" text-anchor="middle">KELUAR</text></g>
+                  <text x="30" y="28" fill="#00e6b8" font-size="11" font-weight="700" letter-spacing="2">ZONE A / FRONT BAY</text>
+                  <text x="30" y="402" fill="#00d9b2" font-size="11" font-weight="700" letter-spacing="2">ZONE B / REAR BAY</text>
+                  <g id="movement-svg-slots"></g>
+                  <path id="movement-route-path" d="" fill="none" stroke="#00f5d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 9" opacity="0"/>
+                  <g id="movement-live-car" style="display:none" filter="url(#movement-car-glow)"><rect x="-28" y="-13" width="56" height="26" rx="9" fill="#142b43" stroke="#00f5d4" stroke-width="2"/><rect x="-13" y="-10" width="26" height="20" rx="5" fill="#071321" stroke="#7deee0" stroke-width="1"/><rect x="-24" y="-10" width="5" height="6" rx="2" fill="#fcee0a"/><rect x="-24" y="4" width="5" height="6" rx="2" fill="#fcee0a"/><rect x="19" y="-10" width="5" height="6" rx="2" fill="#ff4d91"/><rect x="19" y="4" width="5" height="6" rx="2" fill="#ff4d91"/></g>
+                </svg>
+                <div class="movement-map-legend"><span><i class="legend-free"></i> Tersedia</span><span><i class="legend-busy"></i> Terisi</span><span><i class="legend-off"></i> Tidak Aktif</span><span><i class="legend-route"></i> Jalur kendaraan</span></div>
+              </div>
+              <aside class="movement-info-panel">
+                <div class="movement-info-title"><span class="panel-kicker">VEHICLE TELEMETRY</span><strong>Informasi Perjalanan</strong></div>
+                <div class="movement-info-status"><span class="movement-info-dot"></span><span id="movement-status-text">Menunggu simulasi kendaraan.</span></div>
+                <div class="movement-info-grid">
+                  <div><small>ID KENDARAAN</small><strong id="movement-plate">—</strong></div><div><small>JENIS</small><strong id="movement-type">—</strong></div>
+                  <div><small>SLOT TUJUAN</small><strong id="movement-target">—</strong></div><div><small>ARAH</small><strong id="movement-direction">Standby</strong></div>
+                </div>
+                <div class="movement-progress-block"><div class="movement-progress-label"><span>PROGRES PERJALANAN</span><strong id="movement-progress-label">0%</strong></div><div class="movement-progress-track"><span id="movement-progress-fill"></span></div></div>
+                <div class="movement-info-note" id="movement-activity">Pesan slot atau lakukan keluar parkir untuk melihat pergerakan kendaraan langsung pada denah simulasi.</div>
+              </aside>
+            </div>
+          </div>
+
+          <div class="sim-layout">
+            <!-- Simulasi Kendaraan Masuk -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-green">SIMULASI // ENTRY</span>
+                  <h3 class="panel-title">Kendaraan Masuk</h3>
+                </div>
+                <span class="badge-chip badge-green">MASUK</span>
+              </div>
+
+              <form id="sim-entry-form" class="sim-form">
+                <div class="form-group">
+                  <label for="entry-slot-select">Pilih Slot Tersedia</label>
+                  <select id="entry-slot-select" class="cyber-input"></select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="entry-vehicle-type">Jenis Kendaraan</label>
+                    <select id="entry-vehicle-type" class="cyber-input">
+                      <option value="Sedan">Sedan</option>
+                      <option value="SUV">SUV / MPV</option>
+                      <option value="EV">Mobil Listrik (EV)</option>
+                      <option value="Compact">City Car</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="entry-plate-input">ID / Label Simulasi</label>
+                    <input type="text" id="entry-plate-input" class="cyber-input" placeholder="cth: BL 1234 K8" maxlength="14" />
+                  </div>
+                </div>
+
+                <button type="submit" id="submit-entry-btn" class="cyber-btn cyber-btn-green btn-block">
+                  <span>Simulasikan Kendaraan Masuk</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Simulasi Kendaraan Keluar -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-red">SIMULASI // EXIT</span>
+                  <h3 class="panel-title">Kendaraan Keluar</h3>
+                </div>
+                <span class="badge-chip badge-red">KELUAR</span>
+              </div>
+
+              <form id="sim-exit-form" class="sim-form">
+                <div class="form-group">
+                  <label for="exit-slot-select">Pilih Slot Terisi</label>
+                  <select id="exit-slot-select" class="cyber-input"></select>
+                </div>
+
+                <div id="exit-preview-box" class="exit-preview-box">
+                  <span class="mono-dim">Pilih slot yang sedang terisi untuk melihat detail kendaraan simulasi.</span>
+                </div>
+
+                <button type="submit" id="submit-exit-btn" class="cyber-btn cyber-btn-pink btn-block">
+                  <span>Simulasikan Kendaraan Keluar</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Sequence Diagram Check & Booking Simulator (Pengguna Flow) -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-cyan">SEQUENCE FLOW // RESERVASI</span>
+                  <h3 class="panel-title">Cek & Pesan Slot (Pengguna)</h3>
+                </div>
+                <span class="badge-chip badge-cyan">SEQUENCE</span>
+              </div>
+
+              <p class="sim-desc">Mengikuti alur Sequence Diagram: aplikasi memeriksa ketersediaan slot terlebih dahulu sebelum memproses pemesanan atau menampilkan notifikasi parkir penuh.</p>
+
+              <div class="sequence-steps" id="sequence-steps">
+                <div class="seq-step" data-seq="1"><span>01</span> Cek Ketersediaan Sistem</div>
+                <div class="seq-step" data-seq="2"><span>02</span> Pilih Slot Tersedia</div>
+                <div class="seq-step" data-seq="3"><span>03</span> Konfirmasi Pemesanan</div>
+              </div>
+
+              <button id="run-sequence-check-btn" class="cyber-btn cyber-btn-cyan btn-block">
+                Jalankan Pengecekan Ketersediaan
+              </button>
+              <div id="sequence-result-box" class="sequence-result-box hidden"></div>
+            </div>
+
+            <!-- Skenario Cepat & Manajemen Status Nonaktif -->
+            <div class="panel sim-card">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker text-yellow">SCENARIO PRESETS</span>
+                  <h3 class="panel-title">Preset Kondisi & Maintenance</h3>
+                </div>
+                <span class="badge-chip badge-yellow">PRESET</span>
+              </div>
+
+              <p class="sim-desc">Uji tampilan dan respons dashboard dengan skenario cepat atau atur slot menjadi <strong>Tidak Aktif</strong>.</p>
+
+              <div class="preset-grid">
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="default">Default (4 Terisi)</button>
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="busy">Jam Sibuk (8 Terisi)</button>
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="full">Parkir Penuh (10/10)</button>
+                <button class="cyber-btn cyber-btn-outline btn-sm" data-preset="empty">Kosongkan Semua</button>
+              </div>
+
+              <div class="maintenance-toggle-section">
+                <label class="form-label-sm">Toggle Status Tidak Aktif (Admin)</label>
+                <div class="maintenance-chips" id="maintenance-chips">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: RIWAYAT ==================== -->
+        <section id="view-history" class="view" aria-label="Riwayat Aktivitas Parkir">
+          <div class="panel">
+            <div class="panel-header history-toolbar">
+              <div>
+                <span class="panel-kicker">AUDIT & LOG</span>
+                <h3 class="panel-title">Riwayat Perubahan Status Parkir</h3>
+              </div>
+              <div class="history-actions">
+                <input type="search" id="history-search" class="cyber-input input-sm" placeholder="Cari slot, aktor, atau plat..." />
+                <button id="export-history-btn" class="cyber-btn cyber-btn-outline btn-sm">Export JSON</button>
+                <button id="clear-history-btn" class="cyber-btn cyber-btn-pink btn-sm">Hapus Riwayat</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="cyber-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Slot</th>
+                    <th>Aktivitas</th>
+                    <th>Detail</th>
+                    <th>Aktor</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PROFIL KELOMPOK 8 ==================== -->
+        <section id="view-team" class="view" aria-label="Profil Kelompok 8">
+
+          <div class="team-hero panel">
+            <div class="team-hero-content">
+              <span class="badge-chip badge-cyan">PROFIL KELOMPOK</span>
+
+              <h2 class="team-hero-title">KELOMPOK 8</h2>
+
+              <p class="team-hero-quote">
+                Bersama belajar, bekerja, dan mengembangkan solusi.
+              </p>
+
+              <p class="team-hero-sub">
+                Kami merupakan mahasiswa Kelas 04 yang mengembangkan
+                <strong>Smart Parking Digital Twin</strong>, sebuah
+                sistem berbasis website untuk memantau ketersediaan
+                tempat parkir dan menyimulasikan aktivitas kendaraan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Daftar Anggota -->
+          <div class="operators-grid">
+
+            <article class="operator-card op-cyan">
+              <div class="op-ring">
+                <span>01</span>
+              </div>
+              <span class="op-role">KETUA KELOMPOK</span>
+              <h4>Akbar Pratenta</h4>
+              <p class="op-nim">NIM: 240504110</p>
+              <span class="op-handle">@akbarIT-prog</span>
+            </article>
+
+            <article class="operator-card op-pink">
+              <div class="op-ring">
+                <span>02</span>
+              </div>
+              <span class="op-role">ANGGOTA KELOMPOK</span>
+              <h4>Cut Haura Nabrisa</h4>
+              <p class="op-nim">NIM: 250504113</p>
+              <span class="op-handle">@Cuthauranabrisa</span>
+            </article>
+
+            <article class="operator-card op-yellow">
+              <div class="op-ring">
+                <span>03</span>
+              </div>
+              <span class="op-role">ANGGOTA KELOMPOK</span>
+              <h4>Nisrina Syifa Mazaya Salha</h4>
+              <p class="op-nim">NIM: 250504139</p>
+              <span class="op-handle">@nisrinasyifa30</span>
+            </article>
+
+            <article class="operator-card op-cyan">
+              <div class="op-ring">
+                <span>04</span>
+              </div>
+              <span class="op-role">ANGGOTA KELOMPOK</span>
+              <h4>Dhiar Asyraf</h4>
+              <p class="op-nim">NIM: 250504137</p>
+              <span class="op-handle">@asyrafdhiar-ship-it</span>
+            </article>
+
+          </div>
+
+          <!-- Teknologi yang Digunakan -->
+          <div class="panel tech-loadout-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-kicker">PENGEMBANGAN SISTEM</span>
+                <h3 class="panel-title">Teknologi yang Digunakan</h3>
+              </div>
+            </div>
+
+            <div class="tech-badges-grid">
+
+              <div class="tech-box">
+                <strong>HTML5</strong>
+                <span>
+                  Digunakan untuk menyusun struktur halaman
+                  dan komponen website.
+                </span>
+              </div>
+
+              <div class="tech-box">
+                <strong>CSS3</strong>
+                <span>
+                  Digunakan untuk mengatur tampilan, warna,
+                  tata letak, dan animasi website.
+                </span>
+              </div>
+
+              <div class="tech-box">
+                <strong>JavaScript</strong>
+                <span>
+                  Digunakan untuk menjalankan fitur simulasi
+                  kendaraan dan perubahan status parkir.
+                </span>
+              </div>
+
+              <div class="tech-box">
+                <strong>LocalStorage</strong>
+                <span>
+                  Digunakan untuk menyimpan data slot parkir
+                  dan riwayat aktivitas pada browser.
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SLOT INSPECTOR MODAL ==================== -->
+  <div id="slot-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-slot-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="panel-kicker" id="modal-slot-zone">ZONA A</span>
+          <h3 id="modal-slot-title" class="modal-title">Slot P01</h3>
+        </div>
+        <button id="close-modal-btn" class="icon-btn" aria-label="Tutup Modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
