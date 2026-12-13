@@ -95,7 +95,7 @@ Sequence Diagram pada proyek **Smart Parking Digital Twin** memetakan alur inter
 
 *Visualisasi urutan pesan antar objek dan komponen sistem.*
 
-<img src="./03-Diagram-Sequence (2).png" width="100%" alt="Sequence Diagram Smart Parking Digital Twin"/>
+<img src="./03-Diagram-Sequence.png" width="100%" alt="Sequence Diagram Smart Parking Digital Twin"/>
 
 **FIGURE 01 — SEQUENCE DIAGRAM SMART PARKING DIGITAL TWIN**
 
