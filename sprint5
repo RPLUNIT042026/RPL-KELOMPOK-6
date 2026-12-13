@@ -1,1 +1,260 @@
+# PENGUJIAN BLACK BOX DAN WHITE BOX
+## SMART PARKING DIGITAL TWIN — KELOMPOK 8 RPL (SPRINT 3)
 
+# 1. BLACK BOX TESTING
+
+Black Box Testing merupakan metode pengujian perangkat lunak dari sisi pengguna dengan cara menguji fungsi aplikasi berdasarkan input dan output yang dihasilkan tanpa memperhatikan struktur kode program di dalamnya. Teknik pengujian yang digunakan adalah *Equivalence Partitioning* dan *Boundary Value Analysis*.
+
+### 1.1 Akun Pengujian
+
+| No | Peran | Username | Password |
+|---|---|---|---|
+| 1 | Admin | admin | admin123 |
+| 2 | Petugas | petugas | petugas123 |
+| 3 | Pengguna | pengguna | pengguna123 |
+
+### 1.2 Tabel Pengujian Black Box
+
+| No | Fitur | Skenario / Input | Hasil yang Diharapkan | Hasil Aktual Berdasarkan Kode | Status |
+|---|---|---|---|---|---|
+| 1 | Login | Username dan password Admin benar | Berhasil masuk sebagai Admin | Sistem mengenali akun Admin | Sesuai kode |
+| 2 | Login | Username dan password Petugas benar | Berhasil masuk sebagai Petugas | Sistem mengenali akun Petugas | Sesuai kode |
+| 3 | Login | Username dan password Pengguna benar | Berhasil masuk sebagai Pengguna | Sistem mengenali akun Pengguna | Sesuai kode |
+| 4 | Login | Username dan password salah | Login ditolak | Sistem tidak menemukan akun yang cocok | Sesuai kode |
+| 5 | Dashboard | Membuka halaman Dashboard | Ringkasan kondisi parkir ditampilkan | Dashboard diperbarui melalui renderAll() | Sesuai kode |
+| 6 | Peta Parkir | Membuka menu Peta Parkir | Menampilkan 10 slot parkir | Slot P01 sampai P10 dibuat oleh sistem | Sesuai kode |
+| 7 | Pemesanan Slot | Pengguna memilih slot kosong | Slot berhasil dipesan | Fungsi parkVehicle() memproses pemesanan | Sesuai kode |
+| 8 | Pemesanan Slot | Pengguna memilih slot terisi | Pemesanan ditolak | Sistem menolak slot yang bukan available | Sesuai kode |
+| 9 | Kendaraan Masuk | Admin memasukkan kendaraan ke slot kosong | Kendaraan berhasil masuk | Status slot berubah menjadi occupied | Sesuai kode |
+| 10 | Kendaraan Masuk | Petugas memasukkan kendaraan ke slot kosong | Kendaraan berhasil masuk | Petugas memiliki izin simulasi | Sesuai kode |
+| 11 | Kendaraan Masuk | Memilih slot yang sudah terisi | Sistem menolak kendaraan masuk | Sistem menampilkan pesan slot tidak tersedia | Sesuai kode |
+| 12 | Kendaraan Keluar | Admin memilih slot terisi dan menekan tombol keluar | Kendaraan keluar dan slot tersedia kembali | Fungsi exitVehicle() mengubah status menjadi available | Sesuai kode |
+| 13 | Kendaraan Keluar | Petugas memilih slot terisi | Kendaraan berhasil keluar | Petugas memiliki izin simulasi keluar | Sesuai kode |
+| 14 | Kendaraan Keluar | Memilih slot yang tidak terisi | Proses keluar ditolak | Sistem menampilkan pesan slot tidak terisi | Sesuai kode |
+| 15 | Hak Akses | Pengguna mencoba simulasi kendaraan masuk | Akses ditolak | Pengguna tidak memiliki izin simulasi | Sesuai kode |
+| 16 | Hak Akses | Petugas mencoba maintenance | Akses ditolak | Tombol maintenance dinonaktifkan | Sesuai kode |
+| 17 | Maintenance | Admin menonaktifkan slot kosong | Slot menjadi Tidak Aktif | Fungsi toggleMaintenance() mengubah status menjadi inactive | Sesuai kode |
+| 18 | Maintenance | Admin menonaktifkan slot terisi | Proses ditolak | Sistem meminta kendaraan dikeluarkan terlebih dahulu | Sesuai kode |
+| 19 | Maintenance | Admin mengaktifkan slot tidak aktif | Slot menjadi Tersedia | Status slot berubah menjadi available | Sesuai kode |
+| 20 | Rekomendasi Slot | Menjalankan pemeriksaan slot | Sistem memberikan rekomendasi | Sistem memilih slot tersedia pertama | Sesuai kode |
+| 21 | Rekomendasi Slot | Semua slot tidak tersedia | Sistem menampilkan Parkir Penuh | Sistem menemukan nol slot tersedia | Sesuai kode |
+| 22 | Riwayat | Kendaraan masuk atau keluar | Aktivitas tercatat | Fungsi addHistory() mencatat aktivitas | Sesuai kode |
+| 23 | Penyimpanan Data | Status slot berubah | Data tersimpan | Sistem menggunakan LocalStorage | Sesuai kode |
+| 24 | Ekspor Riwayat | Admin melakukan ekspor | Riwayat diunduh dalam JSON | Kode menyediakan pembuatan file JSON | Sesuai kode |
+| 25 | Logout | Pengguna menekan tombol keluar akun | Sesi login berakhir | Perlu diverifikasi melalui pengujian langsung | Perlu verifikasi |
+
+### 1.3 Kesimpulan Black Box
+
+Berdasarkan pemeriksaan kode program, aplikasi Smart Parking Digital Twin memiliki fungsi login berdasarkan peran, dashboard, pemantauan 10 slot parkir, pemesanan slot, simulasi kendaraan masuk dan keluar, pengelolaan maintenance, rekomendasi slot, riwayat aktivitas, serta penyimpanan data menggunakan LocalStorage.
+
+Akun Pengguna dapat memesan slot kosong, tetapi belum diberikan tombol untuk melakukan proses kendaraan keluar. Proses keluar kendaraan dapat dilakukan oleh Admin dan Petugas melalui fungsi simulasi.
+
+---
+
+# 2. WHITE BOX TESTING
+
+White Box Testing merupakan metode pengujian perangkat lunak dengan memeriksa struktur logika dan alur program secara langsung. Pengujian ini dilakukan untuk mengetahui jalur eksekusi program, percabangan kondisi, serta memastikan setiap jalur logika dapat diuji.
+
+Teknik yang digunakan adalah *Basis Path Testing* dengan perhitungan *Cyclomatic Complexity*.
+
+### 2.1 Kode Program yang Diuji
+
+Fungsi yang diuji adalah `toggleMaintenance(slotId)` pada file `js/app.js`.
+
+```javascript
+function toggleMaintenance(slotId) {
+  if (movementInProgress) {
+    showToast(
+      "Tunggu sampai pergerakan kendaraan selesai.",
+      "warn"
+    );
+    return false;
+  }
+
+  if (!ACTOR_META[state.actor].canMaintenance) {
+    showToast(
+      "Hanya Admin yang dapat mengubah status Tidak Aktif.",
+      "warn"
+    );
+    return false;
+  }
+
+  const slot = state.slots.find((s) => s.id === slotId);
+  if (!slot) return false;
+
+  if (slot.status === "occupied") {
+    showToast(
+      `Keluarkan kendaraan di ${slot.id} terlebih dahulu sebelum menonaktifkan slot.`,
+      "warn"
+    );
+    return false;
+  }
+
+  const becomingInactive = slot.status !== "inactive";
+  slot.status = becomingInactive ? "inactive" : "available";
+  slot.updatedAt = Date.now();
+
+  state.lastUpdatedSlotId = slot.id;
+  recordTrendPoint();
+
+  addHistory(
+    slot.id,
+    becomingInactive ? "NONAKTIF" : "AKTIF",
+    becomingInactive
+      ? `Slot ${slot.id} dinonaktifkan (maintenance)`
+      : `Slot ${slot.id} diaktifkan kembali`
+  );
+
+  saveState();
+  renderAll();
+  playSfx("click");
+
+  showToast(
+    becomingInactive
+      ? `Slot ${slot.id} diatur ke Tidak Aktif.`
+      : `Slot ${slot.id} kembali Tersedia.`,
+    "warn"
+  );
+
+  return true;
+}
+```
+
+### 2.2 Flowgraph
+
+Flowgraph merupakan gambaran alur logika program yang menunjukkan proses, percabangan, dan jalur eksekusi fungsi.
+
+```mermaid
+flowchart TD
+    A([1 Mulai]) --> B{2 Kendaraan sedang bergerak?}
+
+    B -- Ya --> C[3 Tampilkan pesan tunggu]
+    C --> O([15 Selesai])
+
+    B -- Tidak --> D{4 Aktor bukan Admin?}
+
+    D -- Ya --> E[5 Tampilkan pesan akses ditolak]
+    E --> O
+
+    D -- Tidak --> F[6 Cari data slot]
+    F --> G{7 Slot ditemukan?}
+
+    G -- Tidak --> H[8 Return false]
+    H --> O
+
+    G -- Ya --> I{9 Slot sedang terisi?}
+
+    I -- Ya --> J[10 Tampilkan pesan keluarkan kendaraan]
+    J --> O
+
+    I -- Tidak --> K{11 Status slot bukan inactive?}
+
+    K -- Ya --> L[12 Ubah status menjadi inactive]
+    K -- Tidak --> M[13 Ubah status menjadi available]
+
+    L --> N[14 Simpan data, riwayat, dan render]
+    M --> N
+
+    N --> O
+```
+
+### 2.3 Keterangan Node
+
+| Node | Keterangan |
+|---|---|
+| 1 | Mulai proses fungsi toggleMaintenance() |
+| 2 | Keputusan apakah kendaraan sedang bergerak |
+| 3 | Menampilkan pesan tunggu |
+| 4 | Keputusan apakah aktor bukan Admin |
+| 5 | Menampilkan pesan akses ditolak |
+| 6 | Mencari data slot berdasarkan ID |
+| 7 | Keputusan apakah slot ditemukan |
+| 8 | Mengembalikan nilai false |
+| 9 | Keputusan apakah slot sedang terisi |
+| 10 | Menampilkan pesan agar kendaraan dikeluarkan |
+| 11 | Keputusan apakah status slot bukan inactive |
+| 12 | Mengubah status slot menjadi inactive |
+| 13 | Mengubah status slot menjadi available |
+| 14 | Memperbarui data, riwayat, dan tampilan |
+| 15 | Selesai |
+
+### 2.4 Cyclomatic Complexity
+
+Cyclomatic Complexity digunakan untuk menghitung jumlah jalur independen dalam suatu program.
+
+Diketahui:
+
+- Jumlah Node (N) = 15
+- Jumlah Edge (E) = 19
+- Jumlah Predicate (P) = 5
+
+**Rumus 1:**
+
+V(G) = E - N + 2
+
+V(G) = 19 - 15 + 2
+
+**V(G) = 6**
+
+**Rumus 2:**
+
+V(G) = P + 1
+
+V(G) = 5 + 1
+
+**V(G) = 6**
+
+Jadi, nilai Cyclomatic Complexity adalah **6**, yang berarti terdapat 6 jalur independen yang perlu diuji.
+
+### 2.5 Basis Path
+
+Berdasarkan flowgraph dan perhitungan Cyclomatic Complexity, diperoleh enam jalur independen sebagai berikut.
+
+| Jalur | Urutan Node | Keterangan |
+|---|---|---|
+| 1 | 1-2-3-15 | Kendaraan sedang bergerak |
+| 2 | 1-2-4-5-15 | Aktor bukan Admin |
+| 3 | 1-2-4-6-7-8-15 | Slot tidak ditemukan |
+| 4 | 1-2-4-6-7-9-10-15 | Slot sedang terisi |
+| 5 | 1-2-4-6-7-9-11-12-14-15 | Slot tersedia menjadi Tidak Aktif |
+| 6 | 1-2-4-6-7-9-11-13-14-15 | Slot Tidak Aktif menjadi Tersedia |
+
+### 2.6 Tabel Pengujian Basis Path
+
+| Jalur | Data Uji | Hasil yang Diharapkan | Hasil Aktual Berdasarkan Kode | Status |
+|---|---|---|---|---|
+| 1 | Kendaraan sedang bergerak | Proses maintenance ditolak | Sistem menampilkan pesan tunggu dan mengembalikan false | Sesuai kode |
+| 2 | Login sebagai Petugas atau Pengguna | Maintenance ditolak | Sistem menampilkan pesan hanya Admin yang dapat mengubah status | Sesuai kode |
+| 3 | Admin memasukkan ID slot yang tidak tersedia | Data slot tidak berubah | Fungsi mengembalikan false karena slot tidak ditemukan | Sesuai kode |
+| 4 | Admin memilih slot berstatus occupied | Slot tidak dapat dinonaktifkan | Sistem menampilkan pesan agar kendaraan dikeluarkan terlebih dahulu | Sesuai kode |
+| 5 | Admin memilih slot berstatus available | Slot berubah menjadi inactive | Status berubah, riwayat dicatat, dan data disimpan | Sesuai kode |
+| 6 | Admin memilih slot berstatus inactive | Slot berubah menjadi available | Status berubah, riwayat dicatat, dan data disimpan | Sesuai kode |
+
+### 2.7 Kesimpulan White Box
+
+Berdasarkan pengujian struktur logika fungsi `toggleMaintenance()`, terdapat lima kondisi keputusan yang menghasilkan nilai Cyclomatic Complexity sebesar 6.
+
+Dengan demikian, terdapat enam jalur independen yang perlu diuji. Jalur tersebut mencakup kondisi kendaraan sedang bergerak, pembatasan hak akses, slot tidak ditemukan, slot sedang terisi, slot tersedia yang akan dinonaktifkan, serta slot tidak aktif yang akan diaktifkan kembali.
+
+---
+
+# 3. PERBANDINGAN BLACK BOX DAN WHITE BOX
+
+| Aspek | Black Box Testing | White Box Testing |
+|---|---|---|
+| Fokus | Fungsi dan keluaran aplikasi | Struktur dan alur kode program |
+| Pengujian | Input dan output | Logika internal program |
+| Teknik | Equivalence Partitioning dan Boundary Value Analysis | Basis Path Testing |
+| Tujuan | Memastikan fungsi aplikasi berjalan sesuai kebutuhan | Memastikan jalur logika program dapat diuji |
+| Contoh | Login, pemesanan slot, kendaraan masuk dan keluar | Fungsi toggleMaintenance() |
+| Hasil | Kesesuaian fungsi aplikasi | Cyclomatic Complexity = 6 |
+
+# 4. KESIMPULAN AKHIR
+
+Berdasarkan analisis Black Box dan White Box pada aplikasi Smart Parking Digital Twin, sistem memiliki fungsi utama untuk mengelola ketersediaan slot parkir, melakukan pemesanan, menjalankan simulasi kendaraan masuk dan keluar, mengatur status maintenance, serta menyimpan riwayat aktivitas.
+
+Black Box Testing digunakan untuk memeriksa kesesuaian fungsi aplikasi dari sisi pengguna, sedangkan White Box Testing digunakan untuk memeriksa alur logika program pada fungsi pengelolaan maintenance.
+
+Hasil perhitungan White Box memperoleh nilai Cyclomatic Complexity sebesar 6, sehingga terdapat enam jalur independen yang perlu diuji.
+
+**Catatan:** Status pengujian pada dokumen ini merupakan hasil pemeriksaan kode sumber. Pengujian langsung melalui browser tetap diperlukan untuk memastikan seluruh skenario berjalan sesuai harapan.
