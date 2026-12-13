@@ -26,21 +26,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Mengambil kode dari repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Menyiapkan GitHub Pages
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      # Mengambil seluruh file Sprint 4
       - name: Upload Sprint 4
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './Sprint4'
+          path: './sprint4'
 
-      # Menjalankan deployment
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
