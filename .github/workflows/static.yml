@@ -1,18 +1,21 @@
-
-# Smart Parking Digital Twin - Sprint 4
-name: Deploy Sprint 4 to GitHub Pages
+# Deploy folder Sprint4 ke GitHub Pages
+name: Deploy static content to Pages
 
 on:
+  # Jalan otomatis setiap ada push ke branch main
   push:
     branches: ["main"]
 
+  # Bisa juga dijalankan manual dari tab Actions
   workflow_dispatch:
 
+# Izin yang dibutuhkan untuk deploy ke GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Hanya satu deployment berjalan dalam satu waktu
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -22,9 +25,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,11 +33,12 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Sprint 4 Artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          # Hanya folder Sprint4 yang di-hosting
+          path: './Sprint4'
 
-      - name: Deploy Sprint 4
+      - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
