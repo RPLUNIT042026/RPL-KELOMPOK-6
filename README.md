@@ -25,16 +25,6 @@
 
 </div>
 
-> **PROJECT TEAM — KELOMPOK 08**
->
-> **1. Akbar Pratenta** — NIM: 240504110
->
-> **2. Cut Haura Nabrisa** — NIM: 250504113
->
-> **3. Nisrina Syifa Mazaya Salha** — NIM: 250504139
->
-> **4. Dhiar Asyraf** — NIM: 250504137
-
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
 <div align="center">
