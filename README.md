@@ -1,16 +1,17 @@
+
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Kelompok 8 - Cyberpunk Hacker"/>
+<img src="./assets/header.svg" width="100%" alt="Smart Parking Digital Twin - Kelompok 8"/>
 
 <br/>
 
 <img src="./assets/logo.svg" width="190" alt="Logo Kelompok 8"/>
 
-### `ACCESS GRANTED` — *"Think beyond limits. Build beyond expectations."*
+### `SMART PARKING SYSTEM` — *"Smarter Parking, Better Mobility."*
 
-[![Project](https://img.shields.io/badge/PROJECT-CYBERPUNK%20LAB-00F5D4?style=for-the-badge&labelColor=101426)](#)
-[![Team](https://img.shields.io/badge/TEAM-KELOMPOK%208-FF2E88?style=for-the-badge&labelColor=101426)](#)
-[![Status](https://img.shields.io/badge/STATUS-IN%20PROGRESS-FCEE0A?style=for-the-badge&labelColor=101426)](#)
+[![Project](https://img.shields.io/badge/PROJECT-SMART%20PARKING-00F5D4?style=for-the-badge&labelColor=101426)](#)
+[![Team](https://img.shields.io/badge/TEAM-KELOMPOK%2008-FF2E88?style=for-the-badge&labelColor=101426)](#)
+[![Status](https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-FCEE0A?style=for-the-badge&labelColor=101426)](#)
 
 </div>
 
@@ -20,11 +21,19 @@
 
 ## ◈ OPERATOR SELECT
 
-<img src="./assets/Team.svg" width="100%" alt="Profil operator Kelompok 8"/>
+<img src="./assets/Team.svg" width="100%" alt="Profil anggota tim Smart Parking Kelompok 8"/>
 
 </div>
 
-> Nama : Akbar Pratenta Nim : 240504110 || Nama : Cut Haura Nabrisa Nim : 250504113 || Nama : Nisrina Syifa Mazaya Salha Nim : 250504139
+> **PROJECT TEAM — KELOMPOK 08**
+>
+> **1. Akbar Pratenta** — NIM: 240504110
+>
+> **2. Cut Haura Nabrisa** — NIM: 250504113
+>
+> **3. Nisrina Syifa Mazaya Salha** — NIM: 250504139
+>
+> **4. Dhiar Asyraf** — NIM: 250504137
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
@@ -42,9 +51,9 @@
 
 ## ◈ DEVELOPMENT ROADMAP
 
-Setiap proyek melewati enam tahap pengembangan perangkat lunak (SDLC).
+Pengembangan Smart Parking Digital Twin dilakukan melalui enam tahapan Software Development Life Cycle (SDLC).
 
-<img src="./assets/sdlc.svg" width="100%" alt="Enam tahap SDLC"/>
+<img src="./assets/sdlc.svg" width="100%" alt="Tahapan pengembangan SDLC Smart Parking"/>
 
 </div>
 
@@ -54,13 +63,13 @@ Setiap proyek melewati enam tahap pengembangan perangkat lunak (SDLC).
 
 ## ◈ GIT OPERATIONS
 
-Tiga operator, branch kerja sesuai pembagian tugas, satu tujuan: integrasi ke `main` dan rilis versi `1.0`.
+Empat anggota tim berkolaborasi melalui pembagian tugas dan pengelolaan branch untuk memastikan setiap perubahan kode dapat diintegrasikan ke branch `main`.
 
 <img src="./assets/gitgraph.svg" width="100%" alt="Alur kerja Git Kelompok 8"/>
 
 </div>
 
-> **Catatan:** sesuaikan nama branch dan jumlah operator dengan workflow Git kelompokmu.
+> **Development Protocol:** Setiap anggota mengembangkan bagian sistem sesuai tanggung jawab masing-masing, kemudian melakukan integrasi dan pengujian sebelum pembaruan diterapkan pada branch `main`.
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
@@ -68,11 +77,20 @@ Tiga operator, branch kerja sesuai pembagian tugas, satu tujuan: integrasi ke `m
 
 ## ◈ SYSTEM LOADOUT
 
-<img src="./assets/tech.svg" width="100%" alt="Teknologi dan tools yang digunakan"/>
+<img src="./assets/tech.svg" width="100%" alt="Teknologi Smart Parking Digital Twin"/>
 
 </div>
 
-> Isi daftar teknologi di `tech.svg` sesuai tools, bahasa pemrograman, framework, database, dan platform yang benar-benar digunakan.
+**Technology Stack:**
+
+| Teknologi | Penggunaan |
+|:---|:---|
+| HTML5 | Struktur halaman aplikasi |
+| CSS3 | Desain antarmuka dan responsivitas |
+| JavaScript | Logika sistem dan interaksi pengguna |
+| Git & GitHub | Pengelolaan source code dan kolaborasi |
+| GitHub Pages | Hosting aplikasi web |
+| Draw.io | Perancangan diagram UML |
 
 <img src="./assets/divider.svg" width="100%" alt=""/>
 
@@ -80,9 +98,13 @@ Tiga operator, branch kerja sesuai pembagian tugas, satu tujuan: integrasi ke `m
 
 ## ◈ MISSION BRIEF
 
-**Kelompok 8** adalah tim yang berkolaborasi untuk menyelesaikan misi pengembangan perangkat lunak. Kami menggabungkan ide, kemampuan teknis, dan komunikasi agar setiap proses berjalan terarah.
+**SMART PARKING DIGITAL TWIN** merupakan proyek pengembangan sistem parkir digital yang dirancang untuk membantu proses pemantauan dan simulasi kondisi area parkir secara interaktif.
 
-Fokus utama kami adalah memahami kebutuhan, merancang solusi, membangun sistem, melakukan pengujian, dan menyempurnakan hasil. Setiap anggota memiliki peran, tetapi keberhasilan proyek adalah tanggung jawab bersama.
+Sistem ini menghadirkan visualisasi area parkir yang memungkinkan pengguna melihat ketersediaan slot, melakukan pemesanan tempat parkir, serta memantau informasi status parkir.
+
+Melalui fitur simulasi kendaraan masuk dan keluar, sistem dapat menggambarkan perubahan kondisi slot parkir secara visual. Petugas parkir juga dapat melakukan pemantauan dan konfirmasi proses parkir sesuai perannya.
+
+Proyek ini dikembangkan sebagai penerapan konsep **Digital Twin** untuk menciptakan pengelolaan area parkir yang lebih terstruktur, informatif, dan efisien.
 
 </div>
 
@@ -96,22 +118,50 @@ Fokus utama kami adalah memahami kebutuhan, merancang solusi, membangun sistem, 
 
 <div align="center">
 
+## ◈ CORE SYSTEM FEATURES
+
+| Module | Deskripsi |
+|:---|:---|
+| Parking Dashboard | Menampilkan informasi kondisi area parkir |
+| Slot Monitoring | Memantau status slot parkir tersedia dan terisi |
+| Slot Reservation | Memungkinkan pengguna melakukan pemesanan slot |
+| Vehicle Simulation | Visualisasi simulasi kendaraan masuk dan keluar |
+| Parking Management | Membantu petugas mengelola dan mengonfirmasi proses parkir |
+| Digital Twin Visualization | Menggambarkan perubahan kondisi area parkir secara interaktif |
+
+</div>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+
 ## ◈ ACTIVE QUESTS
 
 | Quest | Deskripsi | Status | Link |
 |:---|:---|:---:|:---:|
-| Nama Proyek | Tulis ringkasan singkat proyek kelompok | `PLANNING` | [Buka](./00-Dokumentasi/spesifikasi-proyek.md) |
-| Dokumentasi | Catatan proses, rancangan, dan hasil | `IN PROGRESS` | [Buka](./00-Dokumentasi/) |
-| Source Code | Implementasi aplikasi | `IN PROGRESS` | [Buka](./src/) |
+| Project Profile | Identitas dan gambaran umum proyek | `COMPLETED` | [Buka](./00-Dokumentasi/) |
+| Project Charter | Latar belakang, tujuan, dan ruang lingkup | `COMPLETED` | [Buka](./00-Dokumentasi/) |
+| System Analysis | Analisis kebutuhan dan UML | `COMPLETED` | [Buka](./00-Dokumentasi/) |
+| UI/UX Design | Perancangan antarmuka sistem | `COMPLETED` | [Buka](./00-Dokumentasi/) |
+| Source Code | Implementasi aplikasi Smart Parking | `IN PROGRESS` | [Buka](./src/) |
+| Deployment | Publikasi aplikasi melalui GitHub Pages | `IN PROGRESS` | [Buka](https://kelompok-8-rpl.github.io/kelompok-8-RPL/) |
 
 </div>
 
-<img src="./assets/footer.svg" width="100%" alt="Kelompok 8 - End of transmission"/>
+<p align="center">
+  <a href="https://kelompok-8-rpl.github.io/kelompok-8-RPL/">
+    <img src="https://img.shields.io/badge/LAUNCH-SMART%20PARKING%20SYSTEM-00F5D4?style=for-the-badge&labelColor=101426" alt="Launch Smart Parking"/>
+  </a>
+</p>
+
+<img src="./assets/footer.svg" width="100%" alt="Smart Parking Digital Twin - End of transmission"/>
 
 ---
 
 <div align="center">
 
-`END OF TRANSMISSION` · **KELOMPOK 8** · `2026`
+`END OF TRANSMISSION` · **SMART PARKING DIGITAL TWIN** · `KELOMPOK 08` · `2026`
+
+*Smarter Parking, Better Mobility.*
 
 </div>
