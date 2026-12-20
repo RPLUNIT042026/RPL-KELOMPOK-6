@@ -17,7 +17,7 @@
 **UNDERSTANDING SYSTEM INTERACTIONS**  
 *Menggambarkan interaksi aktor, hak akses, dan alur pembaruan data pada sistem Smart Parking Digital Twin.*
 
-Use Case Diagram ini memetakan peran **Admin / Pengelola Parkir**, **Petugas Parkir**, dan **Pengguna Area Parkir** terhadap fitur pemantauan serta simulasi pada **Smart Parking Digital Twin**[cite: 12]. Alur **Memesan Slot Parkir** terhubung dengan **Memperbarui Status Slot** hingga **Menyimpan Status ke LocalStorage**, sedangkan simulasi kendaraan masuk dan keluar manual hanya ditujukan bagi Admin dan Petugas agar batas hak akses pengguna tetap terjaga[cite: 12].
+Use Case Diagram ini memetakan peran **Admin / Pengelola Parkir**, **Petugas Parkir**, dan **Pengguna Area Parkir** terhadap fitur pemantauan serta simulasi pada **Smart Parking Digital Twin**. Ketiganya digambarkan sebagai peran dari **Pengguna Sistem** yang dapat **Login** dan melihat dashboard, denah dan status slot, serta jumlah slot terisi dan kosong. Simulasi kendaraan masuk dan keluar serta preset skenario hanya ditujukan bagi Admin dan Petugas, sedangkan pengelolaan status slot dan riwayat khusus Admin. Pengguna dapat **Memesan Slot Parkir** dan **Keluar Parkir** untuk kendaraannya sendiri. Seluruh use case yang mengubah status slot terhubung dengan **Memperbarui Status Slot** hingga **Menyimpan ke LocalStorage**.
 
 <details>
 <summary><b>◈ Informasi Diagram</b></summary>
@@ -28,9 +28,9 @@ Use Case Diagram ini memetakan peran **Admin / Pengelola Parkir**, **Petugas Par
 | Nama Project | Smart Parking Digital Twin |
 | Jenis Diagram | UML Behavioral Diagram |
 | Platform | Website |
-| Jumlah Aktor | 3 aktor (Admin / Pengelola Parkir, Petugas Parkir, Pengguna Area Parkir) |
+| Jumlah Aktor | 3 aktor (Admin / Pengelola Parkir, Petugas Parkir, Pengguna Area Parkir) yang merupakan peran dari Pengguna Sistem |
 
-</details>[cite: 12]
+</details>
 
 ---
 
@@ -73,9 +73,9 @@ Use Case Diagram ini memetakan peran **Admin / Pengelola Parkir**, **Petugas Par
 
 | AKTOR | HAK AKSES & USE CASE |
 |---|---|
-| Admin / Pengelola Parkir | Melihat Dashboard, Melihat Denah 10 Slot, Melihat Status Slot, Melihat Jumlah Slot Terisi dan Kosong, Melihat Riwayat Perubahan Status, Simulasi Kendaraan Masuk, Simulasi Kendaraan Keluar, dan Mengelola Status Slot |
-| Petugas Parkir | Melihat Dashboard, Melihat Denah 10 Slot, Melihat Status Slot, Melihat Jumlah Slot Terisi dan Kosong, Simulasi Kendaraan Masuk, dan Simulasi Kendaraan Keluar |
-| Pengguna Area Parkir | Melihat Dashboard, Melihat Denah 10 Slot, Melihat Status Slot, Melihat Jumlah Slot Terisi dan Kosong, dan Memesan Slot Parkir *(tanpa simulasi kendaraan masuk/keluar manual)*[cite: 12]
+| Admin / Pengelola Parkir | Login, Melihat Dasbor, Melihat Denah 10 Slot dan Status Slot, Melihat Jumlah Slot Terisi dan Kosong, Melihat/Mencari/Ekspor/Hapus Riwayat, Simulasi Kendaraan Masuk, Simulasi Kendaraan Keluar, Menerapkan Preset Skenario, dan Mengelola Status Slot (Tidak Aktif / Maintenance) |
+| Petugas Parkir | Login, Melihat Dasbor, Melihat Denah 10 Slot dan Status Slot, Melihat Jumlah Slot Terisi dan Kosong, Simulasi Kendaraan Masuk, Simulasi Kendaraan Keluar, dan Menerapkan Preset Skenario |
+| Pengguna Area Parkir | Login, Melihat Dasbor, Melihat Denah 10 Slot dan Status Slot, Melihat Jumlah Slot Terisi dan Kosong, Memesan Slot Parkir, dan Keluar Parkir *(hanya kendaraan yang dipesannya sendiri; tanpa simulasi kendaraan masuk/keluar bebas)* |
 
 ---
 
@@ -86,7 +86,7 @@ Use Case Diagram ini memetakan peran **Admin / Pengelola Parkir**, **Petugas Par
 
 <div align="center">
 
-<img src="./02-Diagram-Use-Case.jpeg" width="100%" alt="Use Case UML Smart Parking Digital Twin"/>
+<img src="./02-Diagram-Use-Case.png" width="100%" alt="Use Case UML Smart Parking Digital Twin"/>
 
 <sub><b>FIGURE 01 — USE CASE DIAGRAM</b></sub>
 
@@ -102,16 +102,18 @@ Berikut daftar use case dan alur relasi yang terdapat pada diagram:
 
 | NO. | USE CASE / RELASI | FUNGSI |
 |:---:|---|---|
-| 01 | Melihat Dashboard | Menampilkan ringkasan kondisi dan statistik area parkir |
-| 02 | Melihat Denah 10 Slot | Menampilkan tata letak 10 slot parkir pada sistem |
-| 03 | Melihat Status Slot | Menampilkan status masing-masing slot parkir |
+| 01 | Login | Memverifikasi akun demo dan menentukan peran aktif (semua peran) |
+| 02 | Melihat Dasbor | Menampilkan ringkasan kondisi dan statistik area parkir |
+| 03 | Melihat Denah 10 Slot dan Status Slot | Menampilkan tata letak 10 slot beserta status tiap slot (Tersedia, Terisi, Tidak Aktif) |
 | 04 | Melihat Jumlah Slot Terisi dan Kosong | Menampilkan jumlah slot yang terisi serta slot yang kosong |
-| 05 | Melihat Riwayat Perubahan Status | Menampilkan catatan riwayat perubahan status parkir (Admin) |
-| 06 | Simulasi Kendaraan Masuk | Menjalankan simulasi kendaraan masuk area parkir (Admin & Petugas) |
-| 07 | Simulasi Kendaraan Keluar | Menjalankan simulasi kendaraan keluar area parkir (Admin & Petugas) |
-| 08 | Mengelola Status Slot | Mengatur atau mengubah status slot parkir (Admin) |
-| 09 | Memesan Slot Parkir | Melakukan pemesanan slot parkir oleh pengguna area parkir |
-| 10 | Memperbarui Status Slot -> Menyimpan Status ke LocalStorage | Relasi alur yang memperbarui status slot dan menyimpan perubahan status ke `LocalStorage`[cite: 12]
+| 05 | Melihat, Mencari, Ekspor, dan Hapus Riwayat | Mengelola catatan riwayat perubahan status parkir (Admin) |
+| 06 | Menerapkan Preset Skenario | Menerapkan skenario Default, Jam Sibuk, Parkir Penuh, atau Kosongkan Semua (Admin & Petugas) |
+| 07 | Simulasi Kendaraan Masuk | Menjalankan simulasi kendaraan masuk area parkir (Admin & Petugas) |
+| 08 | Simulasi Kendaraan Keluar | Menjalankan simulasi kendaraan keluar area parkir (Admin & Petugas) |
+| 09 | Mengelola Status Slot | Menonaktifkan slot (maintenance) atau mengaktifkannya kembali (Admin) |
+| 10 | Memesan Slot Parkir | Melakukan pemesanan slot parkir oleh pengguna area parkir |
+| 11 | Keluar Parkir (kendaraan sendiri) | Mengeluarkan kendaraan dari slot yang dipesan oleh pengguna itu sendiri |
+| 12 | Memperbarui Status Slot -> Menyimpan ke LocalStorage | Relasi `include`: simulasi masuk/keluar, pengelolaan status, pemesanan, dan keluar parkir memperbarui status slot, lalu perubahan disimpan ke `LocalStorage` |
 
 ---
 
@@ -122,23 +124,23 @@ Berikut daftar use case dan alur relasi yang terdapat pada diagram:
 <details>
 <summary><b>01 — ADMIN / PENGELOLA PARKIR</b></summary>
 
-Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi dan kosong, melihat riwayat perubahan status, simulasi kendaraan masuk, simulasi kendaraan keluar, dan mengelola status slot.
+Berinteraksi dengan login, melihat dasbor, melihat denah dan status slot, melihat jumlah slot terisi dan kosong, melihat/mencari/mengekspor/menghapus riwayat, simulasi kendaraan masuk dan keluar, menerapkan preset skenario, dan mengelola status slot.
 
 </details>
 
 <details>
 <summary><b>02 — PETUGAS PARKIR</b></summary>
 
-Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi dan kosong, simulasi kendaraan masuk, dan simulasi kendaraan keluar.
+Berinteraksi dengan login, melihat dasbor, melihat denah dan status slot, melihat jumlah slot terisi dan kosong, simulasi kendaraan masuk dan keluar, serta menerapkan preset skenario. Petugas tidak dapat mengakses riwayat maupun menonaktifkan slot.
 
 </details>
 
 <details>
 <summary><b>03 — PENGGUNA AREA PARKIR</b></summary>
 
-Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slot, melihat jumlah slot terisi dan kosong, serta memesan slot parkir. Pengguna tidak terhubung dengan simulasi kendaraan masuk dan keluar manual agar hak aksesnya jelas berbeda dari Admin dan Petugas.
+Berinteraksi dengan login, melihat dasbor, melihat denah dan status slot, melihat jumlah slot terisi dan kosong, memesan slot parkir, serta mengeluarkan kendaraan yang dipesannya sendiri. Pengguna tidak terhubung dengan simulasi kendaraan masuk dan keluar bebas, preset, riwayat, maupun pengelolaan status slot, sehingga hak aksesnya jelas berbeda dari Admin dan Petugas.
 
-</details>[cite: 12]
+</details>
 
 ---
 
@@ -147,9 +149,9 @@ Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slo
 | OBJECTIVE | DESCRIPTION |
 |:---:|---|
 | **01** | Menetapkan hak akses Admin, Petugas, dan Pengguna Area Parkir secara jelas |
-| **02** | Menyediakan use case **Memesan Slot Parkir** bagi Pengguna Area Parkir |
-| **03** | Menggambarkan keterkaitan **Memesan Slot Parkir** dengan **Memperbarui Status Slot** hingga penyimpanan ke `LocalStorage` |
-| **04** | Memisahkan akses simulasi kendaraan masuk/keluar manual agar khusus dimiliki Admin dan Petugas[cite: 12]
+| **02** | Menyediakan use case **Memesan Slot Parkir** dan **Keluar Parkir** bagi Pengguna Area Parkir |
+| **03** | Menggambarkan keterkaitan use case yang mengubah status (termasuk **Memesan Slot Parkir**) dengan **Memperbarui Status Slot** hingga penyimpanan ke `LocalStorage` |
+| **04** | Memisahkan akses simulasi kendaraan masuk/keluar bebas agar khusus dimiliki Admin dan Petugas, serta pengelolaan status slot dan riwayat khusus Admin |
 
 ---
 
@@ -157,7 +159,7 @@ Berinteraksi dengan melihat dashboard, melihat denah 10 slot, melihat status slo
 
 **DEFINING THE SYSTEM INTERACTION**
 
-Use Case Diagram Smart Parking Digital Twin memperjelas pembagian hak akses antaraktor, khususnya dengan menyertakan **Memesan Slot Parkir** bagi pengguna yang terhubung ke **Memperbarui Status Slot** dan penyimpanan ke `LocalStorage`[cite: 12]. Pemisahan dari simulasi kendaraan masuk dan keluar manual menegaskan perbedaan peran operasional Admin, Petugas, dan Pengguna pada sistem[cite: 12].
+Use Case Diagram Smart Parking Digital Twin memperjelas pembagian hak akses antaraktor, khususnya dengan menyertakan **Memesan Slot Parkir** dan **Keluar Parkir** bagi pengguna yang terhubung ke **Memperbarui Status Slot** dan penyimpanan ke `LocalStorage`. Pemisahan dari simulasi kendaraan masuk dan keluar bebas, preset, riwayat, serta pengelolaan status slot menegaskan perbedaan peran operasional Admin, Petugas, dan Pengguna pada sistem.
 
 ---
 
