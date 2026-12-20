@@ -16,8 +16,7 @@
 
 *Menggambarkan batasan sistem serta aliran data antara entitas eksternal dan Sistem Smart Parking Digital Twin.*
 
-
-Diagram Konteks merupakan pemodelan tingkat tinggi yang memandang keseluruhan perangkat lunak sebagai satu proses utama (`0 — SISTEM SMART PARKING DIGITAL TWIN`) dan menunjukkan interaksi aliran data masuk maupun keluar dengan entitas luar[cite: 10].
+Diagram Konteks merupakan pemodelan tingkat tinggi yang memandang keseluruhan perangkat lunak sebagai satu proses utama (`0 — SISTEM SMART PARKING DIGITAL TWIN`) dan menunjukkan interaksi aliran data masuk maupun keluar dengan entitas luar.
 
 Pada proyek **Smart Parking Digital Twin**, sistem berjalan sebagai simulasi berbasis web **tanpa sensor IoT fisik** dengan cakupan **10 slot parkir** (`P01–P10` pada Zona A dan Zona B; status *Tersedia*, *Terisi*, dan *Tidak Aktif*) serta penyimpanan data pada *Browser LocalStorage*.
 
@@ -48,11 +47,12 @@ Pada proyek **Smart Parking Digital Twin**, sistem berjalan sebagai simulasi ber
 
 | ENTITAS EKSTERNAL | ALIRAN DATA MASUK KE SISTEM | ALIRAN DATA KELUAR DARI SISTEM |
 |---|---|---|
-| **Admin / Pengelola Parkir** | Permintaan monitoring, Simulasi kendaraan masuk/keluar | Informasi status 10 slot, Jumlah slot kosong dan terisi |
-| **Petugas Parkir** | Permintaan monitoring, Simulasi kendaraan masuk/keluar | Informasi status slot, Hasil simulasi parkir |
-| **Pengguna Area Parkir** | Permintaan informasi parkir | Informasi ketersediaan slot, Denah area parkir |
+| **Admin / Pengelola Parkir** | Login, permintaan monitoring, simulasi masuk/keluar, preset, ubah status slot, kelola riwayat | Hasil autentikasi dan peran, status 10 slot, jumlah slot, hasil simulasi, riwayat, ekspor JSON |
+| **Petugas Parkir** | Login, permintaan monitoring, simulasi masuk/keluar, preset | Hasil autentikasi dan peran, status 10 slot, jumlah slot, hasil simulasi parkir |
+| **Pengguna Area Parkir** | Login, permintaan informasi parkir, pesan slot, keluar parkir | Hasil autentikasi dan peran, ketersediaan slot, denah parkir, konfirmasi pemesanan |
 
 </div>
+
 ---
 
 ## ◈ 03 — CONTEXT UML / DFD DIAGRAM
@@ -82,11 +82,11 @@ Berikut penjelasan aliran interaksi setiap entitas eksternal terhadap proses uta
 
 **Aliran ke Sistem**
 
-Mengirimkan permintaan monitoring serta menjalankan simulasi kendaraan masuk/keluar pada sistem.
+Mengirimkan kredensial login dan permintaan monitoring, menjalankan simulasi kendaraan masuk/keluar, menerapkan preset skenario, mengubah status slot (Tidak Aktif/maintenance), serta mengelola riwayat aktivitas (mencari, mengekspor, dan menghapus).
 
 **Aliran dari Sistem**
 
-Menerima informasi status 10 slot serta jumlah slot kosong dan terisi secara ringkas.
+Menerima hasil autentikasi beserta perannya, informasi status 10 slot, jumlah slot kosong dan terisi, hasil simulasi, riwayat aktivitas, dan berkas ekspor JSON.
 
 </details>
 
@@ -95,11 +95,11 @@ Menerima informasi status 10 slot serta jumlah slot kosong dan terisi secara rin
 
 **Aliran ke Sistem**
 
-Mengirimkan permintaan monitoring serta menjalankan simulasi kendaraan masuk/keluar.
+Mengirimkan kredensial login dan permintaan monitoring, menjalankan simulasi kendaraan masuk/keluar, serta menerapkan preset skenario.
 
 **Aliran dari Sistem**
 
-Menerima informasi status slot dan hasil simulasi parkir yang telah diproses sistem.
+Menerima hasil autentikasi beserta perannya, informasi status 10 slot, jumlah slot, dan hasil simulasi parkir yang telah diproses sistem.
 
 </details>
 
@@ -108,11 +108,11 @@ Menerima informasi status slot dan hasil simulasi parkir yang telah diproses sis
 
 **Aliran ke Sistem**
 
-Mengirimkan permintaan informasi parkir untuk mengetahui kondisi area parkir.
+Mengirimkan kredensial login, permintaan informasi parkir untuk mengetahui kondisi area parkir, permintaan pemesanan slot, dan permintaan keluar parkir untuk kendaraan yang dipesannya sendiri.
 
 **Aliran dari Sistem**
 
-Menerima informasi ketersediaan slot dan denah area parkir.
+Menerima hasil autentikasi beserta perannya, informasi ketersediaan slot, denah area parkir, dan konfirmasi pemesanan.
 
 </details>
 
@@ -138,8 +138,8 @@ Menerima informasi ketersediaan slot dan denah area parkir.
 |---|---|
 | External Entity | Merepresentasikan aktor/pihak luar yang berinteraksi dengan sistem (*Admin / Pengelola Parkir*, *Petugas Parkir*, *Pengguna Area Parkir*). |
 | Main Process (`0`) | Merepresentasikan keseluruhan sistem (`0 SISTEM SMART PARKING DIGITAL TWIN`). |
-| Incoming Data Flow | Menunjukkan permintaan atau input simulasi yang dikirim entitas ke sistem. |
-| Outgoing Data Flow | Menunjukkan informasi status slot, hasil simulasi, ketersediaan, dan denah yang diberikan sistem. |
+| Incoming Data Flow | Menunjukkan login, permintaan monitoring, input simulasi, pengelolaan, dan pemesanan yang dikirim entitas ke sistem. |
+| Outgoing Data Flow | Menunjukkan hasil autentikasi, status slot, hasil simulasi, riwayat, ketersediaan, denah, dan konfirmasi pemesanan yang diberikan sistem. |
 
 ---
 
@@ -163,7 +163,7 @@ Menerima informasi ketersediaan slot dan denah area parkir.
 
 ### DEFINING THE SYSTEM BOUNDARY
 
-Diagram Konteks Smart Parking Digital Twin memperjelas batasan proses utama sistem serta aliran permintaan dan informasi bagi Admin / Pengelola Parkir, Petugas Parkir, dan Pengguna Area Parkir.
+Diagram Konteks Smart Parking Digital Twin memperjelas batasan proses utama sistem serta aliran permintaan dan informasi bagi Admin / Pengelola Parkir, Petugas Parkir, dan Pengguna Area Parkir, termasuk perbedaan hak akses: Admin dapat mengelola status slot dan riwayat, Petugas menjalankan simulasi, dan Pengguna memesan slot.
 
 Dengan pemetaan ini, ruang lingkup sistem simulasi parkir berbasis web menjadi lebih terarah dan selaras dengan diagram UML lainnya pada Sprint 02.
 
